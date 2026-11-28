@@ -1730,6 +1730,17 @@ jobs:
         run: |
           python3 round152_exifinterface_stream_and_parser_compile_fix.py .
 
+      - name: Validate Round153 Preference inflater exception handling repair
+        shell: bash
+        run: |
+          python3 -m py_compile round153_preference_inflater_exception_handling_fix.py
+          python3 round153_preference_inflater_exception_handling_fix.py . --check-only
+
+      - name: Apply Round153 Preference inflater exception handling repair
+        shell: bash
+        run: |
+          python3 round153_preference_inflater_exception_handling_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
