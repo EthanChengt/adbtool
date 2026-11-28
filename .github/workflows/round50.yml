@@ -1653,6 +1653,17 @@ jobs:
         run: |
           python3 round145_connectactivity_handler_callback_constructor_fix.py .
 
+      - name: Validate Round146 ConnectActivity Handler callback local initialization repair
+        shell: bash
+        run: |
+          python3 -m py_compile round146_connectactivity_handler_callback_local_init_fix.py
+          python3 round146_connectactivity_handler_callback_local_init_fix.py . --check-only
+
+      - name: Apply Round146 ConnectActivity Handler callback local initialization repair
+        shell: bash
+        run: |
+          python3 round146_connectactivity_handler_callback_local_init_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
