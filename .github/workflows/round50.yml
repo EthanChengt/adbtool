@@ -53,6 +53,7 @@ on:
       - 'round95_collator_comparator_constructor_fix.py'
       - 'round96_decompiled_command_suffix_initialization_fix.py'
       - 'round97_corecomponentfactory_checked_exceptions_fix.py'
+      - 'round98_corecomponentfactory_duplicate_throws_cleanup.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1095,6 +1096,17 @@ jobs:
         shell: bash
         run: |
           python3 round97_corecomponentfactory_checked_exceptions_fix.py .
+
+      - name: Validate Round98 CoreComponentFactory exception cleanup
+        shell: bash
+        run: |
+          python3 -m py_compile round98_corecomponentfactory_duplicate_throws_cleanup.py
+          python3 round98_corecomponentfactory_duplicate_throws_cleanup.py . --check-only
+
+      - name: Apply Round98 CoreComponentFactory exception cleanup
+        shell: bash
+        run: |
+          python3 round98_corecomponentfactory_duplicate_throws_cleanup.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
