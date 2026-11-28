@@ -90,10 +90,28 @@ def main():
 
     # Methods that only wrap m1710h convert parser failures to unchecked failures,
     # preserving the original API's no-checked-exception contract.
-    source = replace_once(source, "            Object objM1710h = m1710h(byteOrder);",
-                          "            Object objM1710h;\n            try {\n                objM1710h = m1710h(byteOrder);\n            } catch (Throwable th) {\n                throw new RuntimeException(th);\n            }", "m1708f parser call")
-    source = replace_once(source, "            Object objM1710h = m1710h(byteOrder);",
-                          "            Object objM1710h;\n            try {\n                objM1710h = m1710h(byteOrder);\n            } catch (Throwable th) {\n                throw new RuntimeException(th);\n            }", "m1709g parser call")
+    parser_call_old = "            Object objM1710h = m1710h(byteOrder);"
+    parser_call_new = """            Object objM1710h;
+            try {
+                objM1710h = m1710h(byteOrder);
+            } catch (Throwable th) {
+                throw new RuntimeException(th);
+            }"""
+    def patch_method(text, signature, end_marker, label):
+        start = text.find(signature)
+        end = text.find(end_marker, start + len(signature))
+        if start < 0 or end < 0:
+            raise SystemExit(f"Missing {label} method boundary")
+        method = text[start:end]
+        method = replace_once(method, parser_call_old, parser_call_new, label)
+        method = method.replace(" throws Throwable {", " {", 1)
+        return text[:start] + method + text[end:]
+    source = patch_method(source,
+        "        public int m1708f(ByteOrder byteOrder) throws Throwable {",
+        "        public String m1709g(ByteOrder byteOrder) throws Throwable {", "m1708f")
+    source = patch_method(source,
+        "        public String m1709g(ByteOrder byteOrder) throws Throwable {",
+        "        public Object m1710h(ByteOrder byteOrder) throws Throwable {", "m1709g")
 
     # Constructor's map initialization cannot throw IOException; remove the impossible catch.
     old_init = """        for (int i = 0; i < f2875U.length; i++) {
