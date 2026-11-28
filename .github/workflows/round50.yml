@@ -50,6 +50,7 @@ on:
       - 'round92_remoteactivity_action_listener_constructor_fix.py'
       - 'round93_remoteactivity_secondary_listener_constructor_fix.py'
       - 'round94_connectactivity_runnable_constructor_fix.py'
+      - 'round95_collator_comparator_constructor_fix.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1059,6 +1060,17 @@ jobs:
         shell: bash
         run: |
           python3 round94_connectactivity_runnable_constructor_fix.py .
+
+      - name: Validate Round95 Collator comparator constructor
+        shell: bash
+        run: |
+          python3 -m py_compile round95_collator_comparator_constructor_fix.py
+          python3 round95_collator_comparator_constructor_fix.py . --check-only
+
+      - name: Apply Round95 Collator comparator constructor
+        shell: bash
+        run: |
+          python3 round95_collator_comparator_constructor_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
