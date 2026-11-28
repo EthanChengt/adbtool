@@ -69,6 +69,7 @@ on:
       - 'round111_connectactivity_click_listener_constructor_fix.py'
       - 'round112_unlockactivity_click_listener_constructor_fix.py'
       - 'round113_connectactivity_receiver_runnable_constructor_fix.py'
+      - 'round114_connectactivity_item_click_listener_constructor_fix.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1287,6 +1288,17 @@ jobs:
         shell: bash
         run: |
           python3 round113_connectactivity_receiver_runnable_constructor_fix.py .
+
+      - name: Validate Round114 ConnectActivity item-click listener constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round114_connectactivity_item_click_listener_constructor_fix.py
+          python3 round114_connectactivity_item_click_listener_constructor_fix.py . --check-only
+
+      - name: Apply Round114 ConnectActivity item-click listener constructor repair
+        shell: bash
+        run: |
+          python3 round114_connectactivity_item_click_listener_constructor_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
