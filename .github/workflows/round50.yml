@@ -1741,6 +1741,17 @@ jobs:
         run: |
           python3 round153_preference_inflater_exception_handling_fix.py .
 
+      - name: Validate Round154 SavedStateHandleController observer constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round154_savedstatehandlecontroller_observer_constructor_fix.py
+          python3 round154_savedstatehandlecontroller_observer_constructor_fix.py . --check-only
+
+      - name: Apply Round154 SavedStateHandleController observer constructor repair
+        shell: bash
+        run: |
+          python3 round154_savedstatehandlecontroller_observer_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
