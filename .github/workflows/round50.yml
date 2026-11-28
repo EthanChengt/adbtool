@@ -1510,6 +1510,17 @@ jobs:
         run: |
           python3 round132_feedbackactivity_export_listener_constructor_fix.py .
 
+      - name: Validate Round133 ActionBarContainer layout and measurement control-flow repair
+        shell: bash
+        run: |
+          python3 -m py_compile round133_actionbarcontainer_layout_measure_controlflow_fix.py
+          python3 round133_actionbarcontainer_layout_measure_controlflow_fix.py . --check-only
+
+      - name: Apply Round133 ActionBarContainer layout and measurement control-flow repair
+        shell: bash
+        run: |
+          python3 round133_actionbarcontainer_layout_measure_controlflow_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
