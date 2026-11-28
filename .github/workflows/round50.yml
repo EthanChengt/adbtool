@@ -1598,6 +1598,17 @@ jobs:
         run: |
           python3 round140_remoteactivity_close_panel_listener_constructor_fix.py .
 
+      - name: Validate Round141 UnlockActivity network notification Runnable constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round141_unlockactivity_network_notification_runnable_constructor_fix.py
+          python3 round141_unlockactivity_network_notification_runnable_constructor_fix.py . --check-only
+
+      - name: Apply Round141 UnlockActivity network notification Runnable constructor repair
+        shell: bash
+        run: |
+          python3 round141_unlockactivity_network_notification_runnable_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
