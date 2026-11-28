@@ -1543,6 +1543,17 @@ jobs:
         run: |
           python3 round135_switchcompat_draw_cancel_state_fix.py .
 
+      - name: Validate Round136 UnlockActivity server-error Runnable constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round136_unlockactivity_server_error_runnable_constructor_fix.py
+          python3 round136_unlockactivity_server_error_runnable_constructor_fix.py . --check-only
+
+      - name: Apply Round136 UnlockActivity server-error Runnable constructor repair
+        shell: bash
+        run: |
+          python3 round136_unlockactivity_server_error_runnable_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
