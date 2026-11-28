@@ -4,8 +4,8 @@ from pathlib import Path
 import argparse
 
 REL = Path("app/src/main/java/c/c/a/v3/C1000f0.java")
-ANCHOR = "final C1000f0 c1000f0 = this.f5105a;"
-INSERT = ('editText = c1000f0.f4954Y;', 'string = "";')
+ANCHOR = "c1000f0.f4964i0.append((String) message.obj);"
+INSERT = ("editText = c1000f0.f4954Y;", 'string = "";')
 
 def main():
     parser = argparse.ArgumentParser()
@@ -16,28 +16,22 @@ def main():
     if not path.is_file():
         raise SystemExit(f"Missing source file: {path}")
     source = path.read_text(encoding="utf-8")
-    lines = source.splitlines(keepends=True)
-    matches = [i for i, line in enumerate(lines) if line.strip() == ANCHOR]
-    if len(matches) != 1:
-        if sum("editText = c1000f0.f4954Y;" in line for line in lines) == 1 and sum('string = "";' in line for line in lines) == 1:
-            print("Round101: handler locals already initialized")
-            return
-        raise SystemExit(f"Expected exactly one handler anchor, found {len(matches)}")
-    index = matches[0]
-    indent = lines[index][:len(lines[index]) - len(lines[index].lstrip())]
-    if index + 2 < len(lines) and INSERT[0] in lines[index + 1] and INSERT[1] in lines[index + 2]:
+    if INSERT[0] in source and INSERT[1] in source:
         print("Round101: handler locals already initialized")
         return
+    lines = source.splitlines(keepends=True)
+    matches = [i for i, line in enumerate(lines) if ANCHOR in line]
+    if len(matches) != 1:
+        raise SystemExit(f"Expected exactly one shell output append anchor, found {len(matches)}")
+    index = matches[0]
+    indent = lines[index][:len(lines[index]) - len(lines[index].lstrip())]
     if args.check_only:
         print("Round101 check: shell-output handler anchor valid")
         return
     backup = path.with_suffix(path.suffix + ".round101.bak")
     if not backup.exists():
         backup.write_text(source, encoding="utf-8")
-    lines[index + 1:index + 1] = [
-        indent + INSERT[0] + "\n",
-        indent + INSERT[1] + "\n",
-    ]
+    lines[index:index] = [indent + INSERT[0] + "\n", indent + INSERT[1] + "\n"]
     updated = "".join(lines)
     if updated.count(INSERT[0]) != 1 or updated.count(INSERT[1]) != 1:
         raise SystemExit("Round101 post-edit validation failed")
