@@ -1675,6 +1675,17 @@ jobs:
         run: |
           python3 round147_remoteactivity_native_click_listener_constructor_fix.py .
 
+      - name: Validate Round148 MainActivity offline Handler callback constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round148_mainactivity_offline_handler_callback_constructor_fix.py
+          python3 round148_mainactivity_offline_handler_callback_constructor_fix.py . --check-only
+
+      - name: Apply Round148 MainActivity offline Handler callback constructor repair
+        shell: bash
+        run: |
+          python3 round148_mainactivity_offline_handler_callback_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
