@@ -1631,6 +1631,17 @@ jobs:
         run: |
           python3 round143_fastbootactivity_enter_key_listener_constructor_fix.py .
 
+      - name: Validate Round144 MainActivity UI Runnable constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round144_mainactivity_ui_runnable_constructor_fix.py
+          python3 round144_mainactivity_ui_runnable_constructor_fix.py . --check-only
+
+      - name: Apply Round144 MainActivity UI Runnable constructor repair
+        shell: bash
+        run: |
+          python3 round144_mainactivity_ui_runnable_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
