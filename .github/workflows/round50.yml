@@ -61,6 +61,7 @@ on:
       - 'round103_constraintlayout_local_initialization_fix.py'
       - 'round104_c0332d_solver_local_init_fix.py'
       - 'round105_c0333e_solver_loop_and_axis_fix.py'
+      - 'round106_c0346d_float_attribute_dispatch_fix.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1191,6 +1192,17 @@ jobs:
         shell: bash
         run: |
           python3 round105_c0333e_solver_loop_and_axis_fix.py .
+
+      - name: Validate Round106 C0346d float-attribute dispatch repair
+        shell: bash
+        run: |
+          python3 -m py_compile round106_c0346d_float_attribute_dispatch_fix.py
+          python3 round106_c0346d_float_attribute_dispatch_fix.py . --check-only
+
+      - name: Apply Round106 C0346d float-attribute dispatch repair
+        shell: bash
+        run: |
+          python3 round106_c0346d_float_attribute_dispatch_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
