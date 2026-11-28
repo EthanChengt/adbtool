@@ -1488,6 +1488,17 @@ jobs:
         run: |
           python3 round130_constraintlayout_toggle_listener_constructor_fix.py .
 
+      - name: Validate Round131 ContentFrameLayout measurement local initialization repair
+        shell: bash
+        run: |
+          python3 -m py_compile round131_contentframelayout_measurement_local_init_fix.py
+          python3 round131_contentframelayout_measurement_local_init_fix.py . --check-only
+
+      - name: Apply Round131 ContentFrameLayout measurement local initialization repair
+        shell: bash
+        run: |
+          python3 round131_contentframelayout_measurement_local_init_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
