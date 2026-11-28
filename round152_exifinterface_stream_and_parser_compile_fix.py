@@ -77,6 +77,11 @@ def main():
     m = source[m_start:m_end]
     m = m.replace("throw th;", "throw new RuntimeException(th);")
     m = m.replace("throw th2;", "throw new RuntimeException(th2);")
+    m = m.replace("""            } catch (IOException e16) {
+                e = e16;
+                bVar = null;
+            } catch (Throwable th2) {""", """            } catch (Throwable th2) {""")
+
     m = m.replace("""                if (inputStream2 != null) {
                     inputStream2.close();
                 }""", """                if (inputStream2 != null) {
