@@ -46,6 +46,7 @@ on:
       - 'round88_fastbootactivity_filepicker_listener_constructor_fix.py'
       - 'round89_fastbootactivity_deviceinfo_listener_constructor_fix.py'
       - 'round90_feedbackactivity_click_listener_constructor_fix.py'
+      - 'round91_unlockactivity_help_listener_constructor_fix.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1011,6 +1012,17 @@ jobs:
         shell: bash
         run: |
           python3 round90_feedbackactivity_click_listener_constructor_fix.py .
+
+      - name: Validate Round91 UnlockActivity help listener constructor
+        shell: bash
+        run: |
+          python3 -m py_compile round91_unlockactivity_help_listener_constructor_fix.py
+          python3 round91_unlockactivity_help_listener_constructor_fix.py . --check-only
+
+      - name: Apply Round91 UnlockActivity help listener constructor
+        shell: bash
+        run: |
+          python3 round91_unlockactivity_help_listener_constructor_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
