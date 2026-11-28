@@ -1609,6 +1609,17 @@ jobs:
         run: |
           python3 round141_unlockactivity_network_notification_runnable_constructor_fix.py .
 
+      - name: Validate Round142 UnlockActivity verification-failure Runnable constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round142_unlockactivity_verification_failure_runnable_constructor_fix.py
+          python3 round142_unlockactivity_verification_failure_runnable_constructor_fix.py . --check-only
+
+      - name: Apply Round142 UnlockActivity verification-failure Runnable constructor repair
+        shell: bash
+        run: |
+          python3 round142_unlockactivity_verification_failure_runnable_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
