@@ -1719,7 +1719,7 @@ jobs:
         run: |
           python3 round151_staggeredgridlayoutmanager_controlflow_fix.py .
 
-      - name: Validate Round152 ExifInterface stream and parser compile repair (anchor correction)
+      - name: Validate Round152 ExifInterface stream and parser compile repair (preview anchor correction)
         shell: bash
         run: |
           python3 -m py_compile round152_exifinterface_stream_and_parser_compile_fix.py
