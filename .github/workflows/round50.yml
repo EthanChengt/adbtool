@@ -58,6 +58,7 @@ on:
       - 'round100_suggestions_cursor_initialization_fix.py'
       - 'round101_searchview_shell_output_handler_locals_fix.py'
       - 'round102_constraintlayout_unreachable_break_cleanup.py'
+      - 'round103_constraintlayout_local_initialization_fix.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1155,6 +1156,17 @@ jobs:
         shell: bash
         run: |
           python3 round102_constraintlayout_unreachable_break_cleanup.py .
+
+      - name: Validate Round103 ConstraintLayout local initialization
+        shell: bash
+        run: |
+          python3 -m py_compile round103_constraintlayout_local_initialization_fix.py
+          python3 round103_constraintlayout_local_initialization_fix.py . --check-only
+
+      - name: Apply Round103 ConstraintLayout local initialization
+        shell: bash
+        run: |
+          python3 round103_constraintlayout_local_initialization_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
