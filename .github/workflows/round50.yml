@@ -75,6 +75,7 @@ on:
       - 'round117_fastbootactivity_server_runnable_constructor_fix.py'
       - 'round118_fastbootactivity_partition_click_listener_constructor_fix.py'
       - 'round119_fastbootactivity_device_check_runnable_constructor_fix.py'
+      - 'round120_unlockactivity_failure_runnable_constructor_fix.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1359,6 +1360,17 @@ jobs:
         shell: bash
         run: |
           python3 round119_fastbootactivity_device_check_runnable_constructor_fix.py .
+
+      - name: Validate Round120 UnlockActivity failure Runnable constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round120_unlockactivity_failure_runnable_constructor_fix.py
+          python3 round120_unlockactivity_failure_runnable_constructor_fix.py . --check-only
+
+      - name: Apply Round120 UnlockActivity failure Runnable constructor repair
+        shell: bash
+        run: |
+          python3 round120_unlockactivity_failure_runnable_constructor_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
