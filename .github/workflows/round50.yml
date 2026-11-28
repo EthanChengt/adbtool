@@ -1466,6 +1466,17 @@ jobs:
         run: |
           python3 round128_listmenuitemview_shortcut_label_branch_fix.py .
 
+      - name: Validate Round129 DrawerLayout close listener constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round129_drawerlayout_close_listener_constructor_fix.py
+          python3 round129_drawerlayout_close_listener_constructor_fix.py . --check-only
+
+      - name: Apply Round129 DrawerLayout close listener constructor repair
+        shell: bash
+        run: |
+          python3 round129_drawerlayout_close_listener_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
