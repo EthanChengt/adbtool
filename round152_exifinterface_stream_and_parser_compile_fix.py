@@ -93,9 +93,13 @@ def main():
     marker = """            } catch (Throwable th2) {
                 th = th2;
                 if (inputStream2 != null) {
-                    inputStream2.close();
+                    try {
+                        inputStream2.close();
+                    } catch (IOException closeError) {
+                        Log.e("ExifInterface", "IOException occurred while closing InputStream", closeError);
+                    }
                 }
-                throw th;
+                throw new RuntimeException(th);
             }
         }
 
@@ -103,9 +107,13 @@ def main():
     replacement = """            } catch (Throwable th2) {
                 th = th2;
                 if (inputStream2 != null) {
-                    inputStream2.close();
+                    try {
+                        inputStream2.close();
+                    } catch (IOException closeError) {
+                        Log.e("ExifInterface", "IOException occurred while closing InputStream", closeError);
+                    }
                 }
-                throw th;
+                throw new RuntimeException(th);
             }
             return null;
         }
