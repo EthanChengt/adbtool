@@ -79,6 +79,7 @@ on:
       - 'round121_remoteactivity_click_listener_constructor_fix.py'
       - 'round122_remoteactivity_secondary_click_listener_constructor_fix.py'
       - 'round123_unlockactivity_verification_failure_runnable_constructor_fix.py'
+      - 'round124_unlockactivity_cancelled_runnable_constructor_fix.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1407,6 +1408,17 @@ jobs:
         shell: bash
         run: |
           python3 round123_unlockactivity_verification_failure_runnable_constructor_fix.py .
+
+      - name: Validate Round124 UnlockActivity cancellation Runnable constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round124_unlockactivity_cancelled_runnable_constructor_fix.py
+          python3 round124_unlockactivity_cancelled_runnable_constructor_fix.py . --check-only
+
+      - name: Apply Round124 UnlockActivity cancellation Runnable constructor repair
+        shell: bash
+        run: |
+          python3 round124_unlockactivity_cancelled_runnable_constructor_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
