@@ -1410,3 +1410,10 @@ jobs:
           retention-days: 14
 
       - name: Upload debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adb-helper-fix11-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
