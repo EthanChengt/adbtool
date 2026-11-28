@@ -1686,6 +1686,17 @@ jobs:
         run: |
           python3 round148_mainactivity_offline_handler_callback_constructor_fix.py .
 
+      - name: Validate Round149 GridLayoutManager focus-search and layoutChunk repair
+        shell: bash
+        run: |
+          python3 -m py_compile round149_gridlayoutmanager_focus_and_layoutchunk_fix.py
+          python3 round149_gridlayoutmanager_focus_and_layoutchunk_fix.py . --check-only
+
+      - name: Apply Round149 GridLayoutManager focus-search and layoutChunk repair
+        shell: bash
+        run: |
+          python3 round149_gridlayoutmanager_focus_and_layoutchunk_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
