@@ -184,7 +184,7 @@ def main():
     source = source.replace("break;\n                                break;", "break;")
 
     # Initialize decompiled locals in the TIFF directory and preview parsers.
-    source = replace_once(source, "        long j;\n        int iM1701a;", "        long j = 0L;\n        int iM1701a;", "preview parser j")
+    source = replace_once(source, "        int[] iArr;\n        long j;", "        int[] iArr;\n        long j = 0L;", "m1684i preview parser j")
     source = replace_once(source, "        short s;\n        short s2;\n        boolean z;\n        long j;\n        boolean z2;",
                           "        short s = 0;\n        short s2 = 0;\n        boolean z = false;\n        long j = 0L;\n        boolean z2 = false;", "TIFF directory locals")
     source = source.replace("        int unsignedShort;\n", "        int unsignedShort = 0;\n")
