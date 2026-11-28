@@ -1554,6 +1554,17 @@ jobs:
         run: |
           python3 round136_unlockactivity_server_error_runnable_constructor_fix.py .
 
+      - name: Validate Round137 UnlockActivity network-error Runnable constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round137_unlockactivity_network_error_runnable_constructor_fix.py
+          python3 round137_unlockactivity_network_error_runnable_constructor_fix.py . --check-only
+
+      - name: Apply Round137 UnlockActivity network-error Runnable constructor repair
+        shell: bash
+        run: |
+          python3 round137_unlockactivity_network_error_runnable_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
