@@ -65,6 +65,7 @@ on:
       - 'round107_c0326e_weighted_centering_fix.py'
       - 'round108_c0328g_solver_substitution_fix.py'
       - 'round109_drawerlayout_click_listener_constructor_fix.py'
+      - 'round110_drawerlayout_touch_event_local_init_fix.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1239,6 +1240,17 @@ jobs:
         shell: bash
         run: |
           python3 round109_drawerlayout_click_listener_constructor_fix.py .
+
+      - name: Validate Round110 DrawerLayout touch-event local initialization
+        shell: bash
+        run: |
+          python3 -m py_compile round110_drawerlayout_touch_event_local_init_fix.py
+          python3 round110_drawerlayout_touch_event_local_init_fix.py . --check-only
+
+      - name: Apply Round110 DrawerLayout touch-event local initialization
+        shell: bash
+        run: |
+          python3 round110_drawerlayout_touch_event_local_init_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
