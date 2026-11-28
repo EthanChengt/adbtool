@@ -33,8 +33,9 @@ def main():
     if method_end < 0:
         method_end = len(staggered)
     method = staggered[method_start:method_end]
-    if method.count("        boolean z2;") != 1 and method.count("        boolean z2 = false;") != 1:
-        raise SystemExit("Expected exactly one m679p1 z2 declaration")
+    if method.count("        boolean z2;") != 1:
+        raise SystemExit("Expected original m679p1 z2 declaration")
+    method = method.replace("        boolean z2 = false;\n        boolean z5 =", "        boolean z5 =", 1)
     method = method.replace("        boolean z2;", "        boolean z2 = false;", 1)
     staggered = staggered[:method_start] + method + staggered[method_end:]
 
@@ -45,6 +46,7 @@ def main():
     # legitimately propagate IOException and the constructor's available() call does too.
     source = replace_once(source, "public b(InputStream inputStream) {",
                           "public b(InputStream inputStream) throws IOException {", "Exif stream constructor")
+    source = replace_once(source, "public b(byte[] bArr) {", "public b(byte[] bArr) throws IOException {", "Exif byte-array stream constructor")
     signatures = [
         ("public long m1701a() {", "public long m1701a() throws IOException {"),
         ("public int available() {", "public int available() throws IOException {"),
@@ -61,8 +63,30 @@ def main():
     for old, new in signatures:
         source = replace_once(source, old, new, old)
 
+    # m1707e and m1710h catch parser failures internally and expose no checked Throwable.
+    source = source.replace("public double m1707e(ByteOrder byteOrder) throws Throwable {",
+                            "public double m1707e(ByteOrder byteOrder) {", 1)
     # m1710h's outer Throwable cleanup used a never-assigned InputStream local.
     source = replace_once(source, "            InputStream inputStream;\n", "            InputStream inputStream = null;\n", "m1710h inputStream local")
+    source = source.replace("public Object m1710h(ByteOrder byteOrder) throws Throwable {",
+                            "public Object m1710h(ByteOrder byteOrder) {", 1)
+    m_start = source.find("        public Object m1710h(ByteOrder byteOrder) {")
+    m_end = source.find("        public String toString()", m_start)
+    if m_start < 0 or m_end < 0:
+        raise SystemExit("Missing m1710h method boundaries")
+    m = source[m_start:m_end]
+    m = m.replace("throw th;", "throw new RuntimeException(th);")
+    m = m.replace("throw th2;", "throw new RuntimeException(th2);")
+    m = m.replace("""                if (inputStream2 != null) {
+                    inputStream2.close();
+                }""", """                if (inputStream2 != null) {
+                    try {
+                        inputStream2.close();
+                    } catch (IOException closeError) {
+                        Log.e("ExifInterface", "IOException occurred while closing InputStream", closeError);
+                    }
+                }""")
+    source = source[:m_start] + m + source[m_end:]
     source = replace_once(source, "                                            if (this.f2920c[i] != bArr[i]) {\n                                                z = false;\n                                            } else {",
                           "                                            if (this.f2920c[i] != bArr[i]) {\n                                                z = false;\n                                                break;\n                                            } else {", "ASCII prefix comparison break")
     # Return null after the outer IOException cleanup path in m1710h.
@@ -180,9 +204,8 @@ def main():
     source = replace_once(source, "        boolean z7;\n        b bVar7;", "        boolean z7 = false;\n        b bVar7;", "m1683h z7")
 
     # Remove duplicated consecutive break instructions left by JADX.
-    source = source.replace("break;\n                                        break;", "break;")
-    source = source.replace("break;\n                            break;", "break;")
-    source = source.replace("break;\n                                break;", "break;")
+    import re
+    source = re.sub(r"(?m)^(\s*)break;\n\s*break;\s*$", r"\1break;", source)
 
     # Initialize decompiled locals in the TIFF directory and preview parsers.
     source = replace_once(source, "        int[] iArr;\n        long j;", "        int[] iArr;\n        long j = 0L;", "m1684i preview parser j")
