@@ -1444,6 +1444,17 @@ jobs:
         run: |
           python3 round126_fastbootactivity_reboot_listener_constructor_fix.py .
 
+      - name: Validate Round127 UnlockActivity pay listener constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round127_unlockactivity_pay_listener_constructor_fix.py
+          python3 round127_unlockactivity_pay_listener_constructor_fix.py . --check-only
+
+      - name: Apply Round127 UnlockActivity pay listener constructor repair
+        shell: bash
+        run: |
+          python3 round127_unlockactivity_pay_listener_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
