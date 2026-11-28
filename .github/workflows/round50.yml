@@ -71,6 +71,7 @@ on:
       - 'round113_connectactivity_receiver_runnable_constructor_fix.py'
       - 'round114_connectactivity_item_click_listener_constructor_fix.py'
       - 'round115_connectactivity_click_listener_constructor_fix.py'
+      - 'round116_mainactivity_navigation_listener_constructor_fix.py'
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1312,6 +1313,17 @@ jobs:
         run: |
           python3 round115_connectactivity_click_listener_constructor_fix.py .
 
+      - name: Validate Round116 MainActivity navigation-listener constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round116_mainactivity_navigation_listener_constructor_fix.py
+          python3 round116_mainactivity_navigation_listener_constructor_fix.py . --check-only
+
+      - name: Apply Round116 MainActivity navigation-listener constructor repair
+        shell: bash
+        run: |
+          python3 round116_mainactivity_navigation_listener_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -1398,10 +1410,3 @@ jobs:
           retention-days: 14
 
       - name: Upload debug APK
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: adb-helper-fix11-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
