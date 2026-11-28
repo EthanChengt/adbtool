@@ -1576,6 +1576,17 @@ jobs:
         run: |
           python3 round138_alertdialoglayout_onlayout_gravity_fix.py .
 
+      - name: Validate Round139 UnlockActivity premium click listener constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round139_unlockactivity_premium_click_listener_constructor_fix.py
+          python3 round139_unlockactivity_premium_click_listener_constructor_fix.py . --check-only
+
+      - name: Apply Round139 UnlockActivity premium click listener constructor repair
+        shell: bash
+        run: |
+          python3 round139_unlockactivity_premium_click_listener_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
