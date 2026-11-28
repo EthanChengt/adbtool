@@ -144,7 +144,7 @@ def main():
         "        public String m1709g(ByteOrder byteOrder) throws Throwable {", "m1708f")
     source = patch_method(source,
         "        public String m1709g(ByteOrder byteOrder) throws Throwable {",
-        "        public Object m1710h(ByteOrder byteOrder) throws Throwable {", "m1709g")
+        "        public Object m1710h(ByteOrder byteOrder) {", "m1709g")
 
     # Constructor's map initialization cannot throw IOException; remove the impossible catch.
     old_init = """        for (int i = 0; i < f2875U.length; i++) {
