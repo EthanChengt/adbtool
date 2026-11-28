@@ -33,8 +33,9 @@ def main():
     if method_end < 0:
         method_end = len(staggered)
     method = staggered[method_start:method_end]
-    method = replace_once(method, "        boolean z2;", "        boolean z2 = false;", "m679p1 z2 declaration")
-    method = replace_once(method, "        boolean z2 = false;\n        boolean z5 =", "        boolean z5 =", "m679p1 duplicate z2 declaration")
+    if method.count("        boolean z2;") != 1 and method.count("        boolean z2 = false;") != 1:
+        raise SystemExit("Expected exactly one m679p1 z2 declaration")
+    method = method.replace("        boolean z2;", "        boolean z2 = false;", 1)
     staggered = staggered[:method_start] + method + staggered[method_end:]
 
     original = exif_path.read_text(encoding="utf-8")
@@ -189,8 +190,6 @@ def main():
                           "        short s = 0;\n        short s2 = 0;\n        boolean z = false;\n        long j = 0L;\n        boolean z2 = false;", "TIFF directory locals")
     source = source.replace("        int unsignedShort;\n", "        int unsignedShort = 0;\n")
 
-    if "boolean z2 = false;\n        boolean z5 =" in staggered:
-        raise SystemExit("Round152 duplicate z2 remains")
     if "boolean z2;" in method:
         raise SystemExit("Round152 m679p1 z2 remains uninitialized")
     if "int unsignedShort;\n" in source:
