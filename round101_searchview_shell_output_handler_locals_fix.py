@@ -5,7 +5,8 @@ import argparse
 
 REL = Path("app/src/main/java/c/c/a/v3/C1000f0.java")
 ANCHOR = "c1000f0.f4964i0.append((String) message.obj);"
-INSERT = ("editText = c1000f0.f4954Y;", 'string = "";')
+FIRST = "editText = c1000f0.f4954Y;"
+SECOND = 'string = "";'
 
 def main():
     parser = argparse.ArgumentParser()
@@ -16,24 +17,25 @@ def main():
     if not path.is_file():
         raise SystemExit(f"Missing source file: {path}")
     source = path.read_text(encoding="utf-8")
-    if INSERT[0] in source and INSERT[1] in source:
-        print("Round101: handler locals already initialized")
-        return
     lines = source.splitlines(keepends=True)
     matches = [i for i, line in enumerate(lines) if ANCHOR in line]
     if len(matches) != 1:
         raise SystemExit(f"Expected exactly one shell output append anchor, found {len(matches)}")
     index = matches[0]
     indent = lines[index][:len(lines[index]) - len(lines[index].lstrip())]
+    pair = indent + FIRST + "\n" + indent + SECOND + "\n"
+    if pair in source:
+        print("Round101: handler locals already initialized")
+        return
     if args.check_only:
         print("Round101 check: shell-output handler anchor valid")
         return
     backup = path.with_suffix(path.suffix + ".round101.bak")
     if not backup.exists():
         backup.write_text(source, encoding="utf-8")
-    lines[index:index] = [indent + INSERT[0] + "\n", indent + INSERT[1] + "\n"]
+    lines[index:index] = [indent + FIRST + "\n", indent + SECOND + "\n"]
     updated = "".join(lines)
-    if updated.count(INSERT[0]) != 1 or updated.count(INSERT[1]) != 1:
+    if pair not in updated:
         raise SystemExit("Round101 post-edit validation failed")
     path.write_text(updated, encoding="utf-8")
     print("Round101: initialized handler target and empty fallback output")
