@@ -1587,6 +1587,17 @@ jobs:
         run: |
           python3 round139_unlockactivity_premium_click_listener_constructor_fix.py .
 
+      - name: Validate Round140 RemoteActivity close panel listener constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round140_remoteactivity_close_panel_listener_constructor_fix.py
+          python3 round140_remoteactivity_close_panel_listener_constructor_fix.py . --check-only
+
+      - name: Apply Round140 RemoteActivity close panel listener constructor repair
+        shell: bash
+        run: |
+          python3 round140_remoteactivity_close_panel_listener_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
