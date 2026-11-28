@@ -1620,6 +1620,17 @@ jobs:
         run: |
           python3 round142_unlockactivity_verification_failure_runnable_constructor_fix.py .
 
+      - name: Validate Round143 FastbootActivity enter-key listener constructor repair
+        shell: bash
+        run: |
+          python3 -m py_compile round143_fastbootactivity_enter_key_listener_constructor_fix.py
+          python3 round143_fastbootactivity_enter_key_listener_constructor_fix.py . --check-only
+
+      - name: Apply Round143 FastbootActivity enter-key listener constructor repair
+        shell: bash
+        run: |
+          python3 round143_fastbootactivity_enter_key_listener_constructor_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
