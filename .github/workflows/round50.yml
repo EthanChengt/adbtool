@@ -1532,6 +1532,17 @@ jobs:
         run: |
           python3 round134_connectactivity_handler_callback_constructor_fix.py .
 
+      - name: Validate Round135 SwitchCompat draw bounds and cancel state repair
+        shell: bash
+        run: |
+          python3 -m py_compile round135_switchcompat_draw_cancel_state_fix.py
+          python3 round135_switchcompat_draw_cancel_state_fix.py . --check-only
+
+      - name: Apply Round135 SwitchCompat draw bounds and cancel state repair
+        shell: bash
+        run: |
+          python3 round135_switchcompat_draw_cancel_state_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
