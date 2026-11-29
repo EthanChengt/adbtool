@@ -97,6 +97,7 @@ on:
       - "round183_disk_lru_cache_io_exception_contract_fix.py"
       - "round184_disk_lru_cache_callable_exception_bridge_fix.py"
       - "round185_disk_lru_cache_line_reader_exception_contract_fix.py"
+      - "round186_glide_request_throwable_rethrow_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2107,6 +2108,17 @@ jobs:
         shell: bash
         run: |
           python3 round185_disk_lru_cache_line_reader_exception_contract_fix.py .
+
+      - name: Validate Round186 Glide Request Throwable rethrow repair
+        shell: bash
+        run: |
+          python3 -m py_compile round186_glide_request_throwable_rethrow_fix.py
+          python3 round186_glide_request_throwable_rethrow_fix.py . --check-only
+
+      - name: Apply Round186 Glide Request Throwable rethrow repair
+        shell: bash
+        run: |
+          python3 round186_glide_request_throwable_rethrow_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
