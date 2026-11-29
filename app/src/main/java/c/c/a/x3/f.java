@@ -7,21 +7,21 @@ import java.util.Random;
 public class f {
 
     /* JADX INFO: renamed from: a */
-    public final StringBuilder f5485a;
+    public final StringBuilder a;
 
     public f() {
-        this.f5485a = new StringBuilder(10);
+        this.a = new StringBuilder(10);
         Random random = new Random();
         for (int i = 0; i < 10; i++) {
-            this.f5485a.append((char) (random.nextInt(26) + 97));
+            this.a.append((char) (random.nextInt(26) + 97));
         }
     }
 
     public f(int i) {
-        this.f5485a = new StringBuilder(i);
+        this.a = new StringBuilder(i);
         Random random = new Random();
         for (int i2 = 0; i2 < i; i2++) {
-            this.f5485a.append((char) (random.nextInt(26) + 97));
+            this.a.append((char) (random.nextInt(26) + 97));
         }
     }
 
