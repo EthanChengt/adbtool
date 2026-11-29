@@ -83,6 +83,7 @@ on:
       - 'round125_connectactivity_ip_listener_constructor_and_local_init_fix.py'
       - 'round126_fastbootactivity_reboot_listener_constructor_fix.py'
       - "round171_vectordrawable_render_loop_and_xml_fix.py"
+      - "round172_animator_depth_initialization_fix.py"
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1939,6 +1940,17 @@ jobs:
         shell: bash
         run: |
           python3 round171_vectordrawable_render_loop_and_xml_fix.py .
+
+      - name: Validate Round172 AnimatorInflater depth initialization
+        shell: bash
+        run: |
+          python3 -m py_compile round172_animator_depth_initialization_fix.py
+          python3 round172_animator_depth_initialization_fix.py . --check-only
+
+      - name: Apply Round172 AnimatorInflater depth initialization
+        shell: bash
+        run: |
+          python3 round172_animator_depth_initialization_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
