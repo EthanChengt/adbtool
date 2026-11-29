@@ -93,6 +93,7 @@ on:
       - "round179_change_bounds_resize_position_animator_fix.py"
       - "round180_material_dropdown_background_mode_guard_fix.py"
       - "round181_fab_api21_translation_z_state_fix.py"
+      - "round182_gif_decoder_row_state_carry_fix.py"
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -2059,6 +2060,17 @@ jobs:
         shell: bash
         run: |
           python3 round181_fab_api21_translation_z_state_fix.py .
+
+      - name: Validate Round182 GIF decoder row-state carry
+        shell: bash
+        run: |
+          python3 -m py_compile round182_gif_decoder_row_state_carry_fix.py
+          python3 round182_gif_decoder_row_state_carry_fix.py . --check-only
+
+      - name: Apply Round182 GIF decoder row-state carry
+        shell: bash
+        run: |
+          python3 round182_gif_decoder_row_state_carry_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
