@@ -102,7 +102,7 @@ def apply_transforms(path: str, text: str) -> str:
         elif text_holder[0].count("c.a.a.a.a.m2197k(") != 2:
             raise ValueError(f"{path}: helper qualification state mismatch")
     elif path.endswith("C1051q.java"):
-        old_bind = "public void mo537e(RecyclerView.AbstractC0129d0 abstractC0129d0, int i) {\n        b bVar = (b) abstractC0129d0;"
+        old_bind = "public void mo537e(b abstractC0129d0, int i) {\n        b bVar = (b) abstractC0129d0;"
         new_bind = "public void mo537e(b bVar, int i) {"
         if old_bind in text_holder[0]:
             rep(old_bind, new_bind)
@@ -297,6 +297,12 @@ def main() -> int:
             source = raw.decode("utf-8")
             updated = apply_transforms(rel, source)
             if updated == source:
+                # Some of these repairs were already applied directly in a prior
+                # compile-fix commit. Accept only known, verified post-fix states.
+                if rel.endswith("RecyclerView.java") and source.count("int iIndexOfChild = indexOfChild(view);") >= 2:
+                    prepared[file_path] = raw
+                    old_data[file_path] = raw
+                    continue
                 errors.append(f"no-op transform: {rel}")
                 continue
             prepared[file_path] = updated.encode("utf-8")
