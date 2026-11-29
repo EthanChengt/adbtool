@@ -84,6 +84,7 @@ on:
       - 'round126_fastbootactivity_reboot_listener_constructor_fix.py'
       - "round171_vectordrawable_render_loop_and_xml_fix.py"
       - "round172_animator_depth_initialization_fix.py"
+      - "round173_animated_vector_inflate_checked_exceptions_fix.py"
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1951,6 +1952,17 @@ jobs:
         shell: bash
         run: |
           python3 round172_animator_depth_initialization_fix.py .
+
+      - name: Validate Round173 animated-vector inflate exception contract
+        shell: bash
+        run: |
+          python3 -m py_compile round173_animated_vector_inflate_checked_exceptions_fix.py
+          python3 round173_animated_vector_inflate_checked_exceptions_fix.py . --check-only
+
+      - name: Apply Round173 animated-vector inflate exception contract
+        shell: bash
+        run: |
+          python3 round173_animated_vector_inflate_checked_exceptions_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
