@@ -1928,6 +1928,17 @@ jobs:
         run: |
           python3 round170_swiperefresh_delay_default_fix.py .
 
+      - name: Validate Round171 VectorDrawableCompat render loop and XML exception repair
+        shell: bash
+        run: |
+          python3 -m py_compile round171_vectordrawable_render_loop_and_xml_fix.py
+          python3 round171_vectordrawable_render_loop_and_xml_fix.py . --check-only
+
+      - name: Apply Round171 VectorDrawableCompat render loop and XML exception repair
+        shell: bash
+        run: |
+          python3 round171_vectordrawable_render_loop_and_xml_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
