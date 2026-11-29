@@ -6,6 +6,7 @@ on:
     branches: [main, master]
     paths:
       - "apply_round22.py"
+      - "app/src/main/java/c/c/a/w2.java"
       - "round29_fix1.py"
       - "round31_java_compile_fix1.py"
       - "round46_c0295y_i5_init_fix.py"
