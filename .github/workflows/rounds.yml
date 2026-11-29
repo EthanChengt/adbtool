@@ -105,6 +105,7 @@ on:
       - "round191_bitmap_pool_duplicate_break_fix.py"
       - "round192_glide_url_malformed_url_exception_fix.py"
       - "round193_mediastore_thumbnail_path_local_init_fix.py"
+      - "round194_glide_buffered_stream_io_exception_contract_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2203,6 +2204,17 @@ jobs:
         shell: bash
         run: |
           python3 round193_mediastore_thumbnail_path_local_init_fix.py .
+
+      - name: Validate Round194 Glide buffered stream IOException contracts
+        shell: bash
+        run: |
+          python3 -m py_compile round194_glide_buffered_stream_io_exception_contract_fix.py
+          python3 round194_glide_buffered_stream_io_exception_contract_fix.py . --check-only
+
+      - name: Apply Round194 Glide buffered stream IOException contracts
+        shell: bash
+        run: |
+          python3 round194_glide_buffered_stream_io_exception_contract_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
