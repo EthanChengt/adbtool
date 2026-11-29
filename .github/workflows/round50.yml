@@ -1884,6 +1884,17 @@ jobs:
         run: |
           python3 round166_fontfamily_constructor_contract_fix.py .
 
+      - name: Validate Round167 bidi scan termination control-flow repair
+        shell: bash
+        run: |
+          python3 -m py_compile round167_bidi_scan_termination_fix.py
+          python3 round167_bidi_scan_termination_fix.py . --check-only
+
+      - name: Apply Round167 bidi scan termination control-flow repair
+        shell: bash
+        run: |
+          python3 round167_bidi_scan_termination_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
