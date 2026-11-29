@@ -111,7 +111,7 @@ def main() -> None:
         raise SystemExit("Round175 post-validation failed")
     if "bVar.mo889c();" in updated:
         raise SystemExit("Round175 post-validation found stale unguarded transition local")
-    if "transition == null" not in updated and "else {\\n            return false;" not in updated:
+    if "transitionDrawable instanceof Animatable" not in updated or "return false;" not in updated:
         raise SystemExit("Round175 post-validation found no unsupported-transition fallback")
 
     if args.check_only:
