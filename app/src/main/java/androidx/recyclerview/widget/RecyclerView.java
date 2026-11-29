@@ -4421,7 +4421,7 @@ public class RecyclerView extends ViewGroup implements InterfaceC0409d {
             c0539b.m1996a(view, -1, true);
             return;
         }
-        int iIndexOfChild = this.f959b.indexOfChild(view);
+        int iIndexOfChild = indexOfChild(view);
         if (iIndexOfChild >= 0) {
             c0539b.f3317b.m2015h(iIndexOfChild);
             c0539b.m2004i(view);
@@ -7300,7 +7300,7 @@ public class RecyclerView extends ViewGroup implements InterfaceC0409d {
     public boolean removeAnimatingView(View view) {
         startInterceptRequestLayout();
         C0539b c0539b = this.mChildHelper;
-        int iIndexOfChild = this.f959b.indexOfChild(view);
+        int iIndexOfChild = indexOfChild(view);
         boolean z = true;
         if (iIndexOfChild == -1) {
             c0539b.m2007l(view);
