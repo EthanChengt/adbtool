@@ -108,6 +108,7 @@ on:
       - "round194_glide_buffered_stream_io_exception_contract_fix.py"
       - "round195_disk_cache_wrapper_open_io_exception_fix.py"
       - "round196_input_stream_rewinder_reset_exception_bridge.py"
+      - "round197_glide_image_header_parser_io_exception_bridge.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2239,6 +2240,17 @@ jobs:
         shell: bash
         run: |
           python3 round196_input_stream_rewinder_reset_exception_bridge.py .
+
+      - name: Validate Round197 Glide image header parser IOException bridge
+        shell: bash
+        run: |
+          python3 -m py_compile round197_glide_image_header_parser_io_exception_bridge.py
+          python3 round197_glide_image_header_parser_io_exception_bridge.py . --check-only
+
+      - name: Apply Round197 Glide image header parser IOException bridge
+        shell: bash
+        run: |
+          python3 round197_glide_image_header_parser_io_exception_bridge.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
