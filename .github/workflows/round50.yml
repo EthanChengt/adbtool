@@ -1752,7 +1752,7 @@ jobs:
         run: |
           python3 round154_savedstatehandlecontroller_observer_constructor_fix.py .
 
-      - name: Validate Round155 ConstraintLayout chain solver local initialization repair
+      - name: Validate Round155 ConstraintLayout chain solver local initialization repair (method scoped)
         shell: bash
         run: |
           python3 -m py_compile round155_constraintlayout_chain_solver_local_init_fix.py
