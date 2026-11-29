@@ -114,6 +114,7 @@ on:
       - "round200_asset_stream_fetcher_throws_ioexception_fix.py"
       - "round201_string_uri_loader_definite_assignment_fix.py"
       - "round202_exif_parser_io_exception_propagation_fix.py"
+      - "round203_imagedecoder_color_space_local_init_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2311,6 +2312,17 @@ jobs:
         shell: bash
         run: |
           python3 round202_exif_parser_io_exception_propagation_fix.py .
+
+      - name: Validate Round203 ImageDecoder color-space local initialization
+        shell: bash
+        run: |
+          python3 -m py_compile round203_imagedecoder_color_space_local_init_fix.py
+          python3 round203_imagedecoder_color_space_local_init_fix.py . --check-only
+
+      - name: Apply Round203 ImageDecoder color-space local initialization
+        shell: bash
+        run: |
+          python3 round203_imagedecoder_color_space_local_init_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
