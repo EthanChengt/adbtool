@@ -1774,6 +1774,17 @@ jobs:
         run: |
           python3 round156_constraintwidget_helper_dependency_fix.py .
 
+      - name: Validate Round157 EdgeEffectCompat signed velocity curve repair
+        shell: bash
+        run: |
+          python3 -m py_compile round157_edgeeffect_signed_velocity_curve_fix.py
+          python3 round157_edgeeffect_signed_velocity_curve_fix.py . --check-only
+
+      - name: Apply Round157 EdgeEffectCompat signed velocity curve repair
+        shell: bash
+        run: |
+          python3 round157_edgeeffect_signed_velocity_curve_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
