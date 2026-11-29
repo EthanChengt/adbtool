@@ -6,6 +6,7 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.os.RemoteException;
 
 /* JADX INFO: renamed from: a.a.a.b.b */
 /* JADX INFO: loaded from: classes.dex */
@@ -35,7 +36,7 @@ public class C0002b implements Parcelable {
         }
 
         @Override
-        public boolean onTransact(int code, Parcel data, Parcel reply, int flags) {
+        public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
             if (code != 1) {
                 return super.onTransact(code, data, reply, flags);
             }
