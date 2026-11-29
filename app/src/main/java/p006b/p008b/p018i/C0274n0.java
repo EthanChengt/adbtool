@@ -246,62 +246,42 @@ public final class C0274n0 {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public synchronized android.graphics.drawable.Drawable m1112g(android.content.Context r5, int r6, boolean r7) {
+    public synchronized Drawable m1112g(Context context, int resId, boolean failIfNotKnown) {
         /*
-            r4 = this;
-            monitor-enter(r4)
-            boolean r0 = r4.f1950f     // Catch: java.lang.Throwable -> L48
-            if (r0 == 0) goto L6
-            goto L2b
-        L6:
-            r0 = 1
-            r4.f1950f = r0     // Catch: java.lang.Throwable -> L48
-            r1 = 2131230811(0x7f08005b, float:1.8077685E38)
-            android.graphics.drawable.Drawable r1 = r4.m1111f(r5, r1)     // Catch: java.lang.Throwable -> L48
-            r2 = 0
-            if (r1 == 0) goto L4a
-            boolean r3 = r1 instanceof p006b.p074x.p075a.p076a.C0608g     // Catch: java.lang.Throwable -> L48
-            if (r3 != 0) goto L29
-            java.lang.String r3 = "android.graphics.drawable.VectorDrawable"
-            java.lang.Class r1 = r1.getClass()     // Catch: java.lang.Throwable -> L48
-            java.lang.String r1 = r1.getName()     // Catch: java.lang.Throwable -> L48
-            boolean r1 = r3.equals(r1)     // Catch: java.lang.Throwable -> L48
-            if (r1 == 0) goto L28
-            goto L29
-        L28:
-            r0 = 0
-        L29:
-            if (r0 == 0) goto L4a
-        L2b:
-            android.graphics.drawable.Drawable r0 = r4.m1114j(r5, r6)     // Catch: java.lang.Throwable -> L48
-            if (r0 != 0) goto L35
-            android.graphics.drawable.Drawable r0 = r4.m1109c(r5, r6)     // Catch: java.lang.Throwable -> L48
-        L35:
-            if (r0 != 0) goto L3b
-            android.graphics.drawable.Drawable r0 = p006b.p032h.p034c.C0362a.m1469c(r5, r6)     // Catch: java.lang.Throwable -> L48
-        L3b:
-            if (r0 == 0) goto L41
-            android.graphics.drawable.Drawable r0 = r4.m1115k(r5, r6, r7, r0)     // Catch: java.lang.Throwable -> L48
-        L41:
-            if (r0 == 0) goto L46
-            p006b.p008b.p018i.C0255e0.m1061b(r0)     // Catch: java.lang.Throwable -> L48
-        L46:
-            monitor-exit(r4)
-            return r0
-        L48:
-            r5 = move-exception
-            goto L54
-        L4a:
-            r4.f1950f = r2     // Catch: java.lang.Throwable -> L48
-            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException     // Catch: java.lang.Throwable -> L48
-            java.lang.String r6 = "This app has been built with an incorrect configuration. Please configure your build for VectorDrawableCompat."
-            r5.<init>(r6)     // Catch: java.lang.Throwable -> L48
-            throw r5     // Catch: java.lang.Throwable -> L48
-        L54:
-            monitor-exit(r4)
-            throw r5
-        */
-        throw new UnsupportedOperationException("Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable");
+         * AppCompat ResourceManagerInternal drawable loading path. The recursive
+         * m1111f call is intentional: f1950f prevents the vector check repeating.
+         */
+        if (!this.f1950f) {
+            this.f1950f = true;
+            Drawable testDrawable = m1111f(context, R.drawable.a_);
+            boolean vectorDrawableAvailable = testDrawable instanceof C0608g;
+            if (!vectorDrawableAvailable && testDrawable != null) {
+                vectorDrawableAvailable =
+                        "android.graphics.drawable.VectorDrawable".equals(
+                                testDrawable.getClass().getName());
+            }
+            if (!vectorDrawableAvailable) {
+                this.f1950f = false;
+                throw new IllegalStateException(
+                        "This app has been built with an incorrect configuration. "
+                                + "Please configure your build for VectorDrawableCompat.");
+            }
+        }
+
+        Drawable drawable = m1114j(context, resId);
+        if (drawable == null) {
+            drawable = m1109c(context, resId);
+        }
+        if (drawable == null) {
+            drawable = p006b.p032h.p034c.C0362a.m1469c(context, resId);
+        }
+        if (drawable != null) {
+            drawable = m1115k(context, resId, failIfNotKnown, drawable);
+        }
+        if (drawable != null) {
+            C0255e0.m1061b(drawable);
+        }
+        return drawable;
     }
 
     /* JADX INFO: renamed from: i */
