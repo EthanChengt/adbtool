@@ -96,6 +96,7 @@ on:
       - "round182_gif_decoder_row_state_carry_fix.py"
       - "round183_disk_lru_cache_io_exception_contract_fix.py"
       - "round184_disk_lru_cache_callable_exception_bridge_fix.py"
+      - "round185_disk_lru_cache_line_reader_exception_contract_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2095,6 +2096,17 @@ jobs:
         shell: bash
         run: |
           python3 round184_disk_lru_cache_callable_exception_bridge_fix.py .
+
+      - name: Validate Round185 DiskLruCache line-reader exception contracts
+        shell: bash
+        run: |
+          python3 -m py_compile round185_disk_lru_cache_line_reader_exception_contract_fix.py
+          python3 round185_disk_lru_cache_line_reader_exception_contract_fix.py . --check-only
+
+      - name: Apply Round185 DiskLruCache line-reader exception contracts
+        shell: bash
+        run: |
+          python3 round185_disk_lru_cache_line_reader_exception_contract_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
