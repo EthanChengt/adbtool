@@ -121,6 +121,8 @@ on:
       - "round207_bytebuffer_image_decoder_ioexception_boundary_fix.py"
       - "round208_bitmap_drawable_decoder_ioexception_boundary_fix.py"
       - "round209_parcel_file_descriptor_bitmap_decoder_ioexception_boundary_fix.py"
+      - "app/build.gradle"
+      - "app/src/main/AndroidManifest.xml"
       - ".github/workflows/rounds.yml"
 
 permissions:
