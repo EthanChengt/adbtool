@@ -102,6 +102,7 @@ on:
       - "round188_filter_input_stream_io_exception_contract_fix.py"
       - "round189_bounded_input_stream_io_exception_contract_fix.py"
       - "round190_pooled_input_stream_io_exception_contract_fix.py"
+      - "round191_bitmap_pool_duplicate_break_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2167,6 +2168,17 @@ jobs:
         shell: bash
         run: |
           python3 round190_pooled_input_stream_io_exception_contract_fix.py .
+
+      - name: Validate Round191 bitmap pool duplicate-break repair
+        shell: bash
+        run: |
+          python3 -m py_compile round191_bitmap_pool_duplicate_break_fix.py
+          python3 round191_bitmap_pool_duplicate_break_fix.py . --check-only
+
+      - name: Apply Round191 bitmap pool duplicate-break repair
+        shell: bash
+        run: |
+          python3 round191_bitmap_pool_duplicate_break_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
