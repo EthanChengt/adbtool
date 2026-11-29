@@ -90,4 +90,10 @@ def main():
         print(f"Round155 already applied: {path}")
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit as error:
+        diagnostics = Path("build-diagnostics")
+        diagnostics.mkdir(parents=True, exist_ok=True)
+        (diagnostics / "round155-validation-error.txt").write_text(str(error), encoding="utf-8")
+        raise
