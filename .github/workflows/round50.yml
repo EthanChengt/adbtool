@@ -1796,6 +1796,17 @@ jobs:
         run: |
           python3 round158_fontfamily_reflection_constructor_fix.py .
 
+      - name: Validate Round159 AppCompat delegate control-flow repair
+        shell: bash
+        run: |
+          python3 -m py_compile round159_appcompat_delegate_definite_assignment_fix.py
+          python3 round159_appcompat_delegate_definite_assignment_fix.py . --check-only
+
+      - name: Apply Round159 AppCompat delegate control-flow repair
+        shell: bash
+        run: |
+          python3 round159_appcompat_delegate_definite_assignment_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
