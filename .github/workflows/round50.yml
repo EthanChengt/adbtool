@@ -1851,7 +1851,7 @@ jobs:
         run: |
           python3 round163_fontworker_interruption_contract_fix.py .
 
-      - name: Validate Round164 PathParser curve temporary initialization repair
+      - name: Validate Round164 PathParser curve temporary initialization repair (final method boundary)
         shell: bash
         run: |
           python3 -m py_compile round164_pathparser_curve_temporary_init_fix.py
