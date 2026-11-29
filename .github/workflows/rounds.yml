@@ -110,6 +110,7 @@ on:
       - "round196_input_stream_rewinder_reset_exception_bridge.py"
       - "round197_glide_image_header_parser_io_exception_bridge.py"
       - "round198_asset_fetcher_open_fd_io_exception_contract_fix.py"
+      - "round199_asset_file_descriptor_fetcher_throws_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2263,6 +2264,17 @@ jobs:
         shell: bash
         run: |
           python3 round198_asset_fetcher_open_fd_io_exception_contract_fix.py .
+
+      - name: Validate Round199 asset file descriptor IOException override
+        shell: bash
+        run: |
+          python3 -m py_compile round199_asset_file_descriptor_fetcher_throws_fix.py
+          python3 round199_asset_file_descriptor_fetcher_throws_fix.py . --check-only
+
+      - name: Apply Round199 asset file descriptor IOException override
+        shell: bash
+        run: |
+          python3 round199_asset_file_descriptor_fetcher_throws_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
