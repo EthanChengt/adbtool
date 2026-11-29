@@ -73,7 +73,7 @@ public class C0626b implements Closeable {
 
     /* JADX WARN: Code duplicated, block: B:19:0x002b  */
     /* JADX INFO: renamed from: b */
-    public String m2260b() {
+    public String m2260b() throws IOException {
         int i;
         byte[] bArr;
         int i2;
@@ -128,7 +128,7 @@ public class C0626b implements Closeable {
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
-    public void close() {
+    public void close() throws IOException {
         synchronized (this.f3862b) {
             if (this.f3864d != null) {
                 this.f3864d = null;
