@@ -8,4 +8,5 @@ package c.c.a;
  * native code uses the original binary name through JNI Class.forName.
  */
 public class w2 extends ActivityC1119w2 {
+    // Keep this exact binary name for JNI lookups.
 }
