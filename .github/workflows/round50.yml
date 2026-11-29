@@ -1851,6 +1851,17 @@ jobs:
         run: |
           python3 round163_fontworker_interruption_contract_fix.py .
 
+      - name: Validate Round164 PathParser curve temporary initialization repair
+        shell: bash
+        run: |
+          python3 -m py_compile round164_pathparser_curve_temporary_init_fix.py
+          python3 round164_pathparser_curve_temporary_init_fix.py . --check-only
+
+      - name: Apply Round164 PathParser curve temporary initialization repair
+        shell: bash
+        run: |
+          python3 round164_pathparser_curve_temporary_init_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
