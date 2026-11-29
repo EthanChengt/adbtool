@@ -46,7 +46,7 @@ def main():
         return c0608g;""",
         """        try {
             c0608g.inflate(resources, xmlPullParser, attributeSet, theme);
-        } catch (XmlPullParserException e) {
+        } catch (XmlPullParserException | IOException e) {
             throw new RuntimeException(e);
         }
         return c0608g;""",
