@@ -88,6 +88,7 @@ on:
       - "round174_suggestions_adapter_drawable_local_init_fix.py"
       - "round175_animated_state_list_transition_control_flow_fix.py"
       - "round176_cascading_menu_root_popup_fallback_fix.py"
+      - "round177_transition_values_change_detection_fix.py"
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1999,6 +2000,17 @@ jobs:
         shell: bash
         run: |
           python3 round176_cascading_menu_root_popup_fallback_fix.py .
+
+      - name: Validate Round177 transition value change detection
+        shell: bash
+        run: |
+          python3 -m py_compile round177_transition_values_change_detection_fix.py
+          python3 round177_transition_values_change_detection_fix.py . --check-only
+
+      - name: Apply Round177 transition value change detection
+        shell: bash
+        run: |
+          python3 round177_transition_values_change_detection_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
