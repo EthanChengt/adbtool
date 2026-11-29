@@ -72,7 +72,7 @@ public class C1051q extends RecyclerView.AbstractC0132g<C1051q.b> {
 
     @Override // androidx.recyclerview.widget.RecyclerView.AbstractC0132g
     /* JADX INFO: renamed from: e */
-    public void mo537e(RecyclerView.AbstractC0129d0 abstractC0129d0, int i) {
+    public void mo537e(b abstractC0129d0, int i) {
         b bVar = (b) abstractC0129d0;
         C1056v c1056v = this.f5181c.get(i);
         bVar.f5185u.setImageResource(c1056v.f5260o);
@@ -85,8 +85,8 @@ public class C1051q extends RecyclerView.AbstractC0132g<C1051q.b> {
 
     @Override // androidx.recyclerview.widget.RecyclerView.AbstractC0132g
     /* JADX INFO: renamed from: f */
-    public RecyclerView.AbstractC0129d0 mo538f(ViewGroup viewGroup, int i) {
-        b bVar = new b(a.m2188b(viewGroup, R.layout.bp, viewGroup, false));
+    public b mo538f(ViewGroup viewGroup, int i) {
+        b bVar = new b(c.a.a.a.a.m2188b(viewGroup, R.layout.bp, viewGroup, false));
         bVar.f5184t.setOnClickListener(new ViewOnClickListenerC1048n(this, bVar));
         bVar.f5184t.setOnLongClickListener(new ViewOnLongClickListenerC1049o(this, bVar));
         bVar.f5189y.setOnClickListener(new ViewOnClickListenerC1050p(this, bVar));
