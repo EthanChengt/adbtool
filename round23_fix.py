@@ -22,13 +22,23 @@ def stage(rel, s):
 # Binder RemoteException declaration.
 p = "app/src/main/java/p000a/p001a/p002a/p005b/C0002b.java"
 s = read(p)
-s = once(s, "public boolean onTransact(int code, Parcel data, Parcel reply, int flags) {", "public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws android.os.RemoteException {", "C0002b onTransact")
+old_sig = "public boolean onTransact(int code, Parcel data, Parcel reply, int flags) {"
+new_sig = "public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {"
+if old_sig in s:
+    s = once(s, old_sig, new_sig, "C0002b onTransact")
+elif new_sig not in s and "public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws android.os.RemoteException {" not in s:
+    raise SystemExit("C0002b onTransact: expected original or repaired signature; no files written")
 stage(p, s)
 
 # Nested interface a hides the imported helper class.
 p = "app/src/main/java/c/c/a/v3/k0/C1051q.java"
 s = read(p)
-s = once(s, "new b(a.m2188b(viewGroup, R.layout.bp, viewGroup, false))", "new b(c.a.a.a.a.m2188b(viewGroup, R.layout.bp, viewGroup, false))", "C1051q inflater helper")
+old_call = "new b(a.m2188b(viewGroup, R.layout.bp, viewGroup, false))"
+new_call = "new b(c.a.a.a.a.m2188b(viewGroup, R.layout.bp, viewGroup, false))"
+if old_call in s:
+    s = once(s, old_call, new_call, "C1051q inflater helper")
+elif new_call not in s:
+    raise SystemExit("C1051q inflater helper: expected original or repaired call; no files written")
 stage(p, s)
 
 # Catch variables have independent scopes.
