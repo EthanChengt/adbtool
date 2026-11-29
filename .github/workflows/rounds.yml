@@ -101,6 +101,7 @@ on:
       - "round187_bytebuffer_inputstream_reset_io_exception_fix.py"
       - "round188_filter_input_stream_io_exception_contract_fix.py"
       - "round189_bounded_input_stream_io_exception_contract_fix.py"
+      - "round190_pooled_input_stream_io_exception_contract_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2155,6 +2156,17 @@ jobs:
         shell: bash
         run: |
           python3 round189_bounded_input_stream_io_exception_contract_fix.py .
+
+      - name: Validate Round190 pooled InputStream IOException contracts
+        shell: bash
+        run: |
+          python3 -m py_compile round190_pooled_input_stream_io_exception_contract_fix.py
+          python3 round190_pooled_input_stream_io_exception_contract_fix.py . --check-only
+
+      - name: Apply Round190 pooled InputStream IOException contracts
+        shell: bash
+        run: |
+          python3 round190_pooled_input_stream_io_exception_contract_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
