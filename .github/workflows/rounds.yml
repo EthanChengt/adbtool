@@ -1,4 +1,4 @@
-name: Round 50 - Java Compile Repair
+name: Round s - Java Compile Repair
 
 on:
   workflow_dispatch:
@@ -95,14 +95,14 @@ on:
       - "round181_fab_api21_translation_z_state_fix.py"
       - "round182_gif_decoder_row_state_carry_fix.py"
       - "round183_disk_lru_cache_io_exception_contract_fix.py"
-      - ".github/workflows/round50.yml"
+      - ".github/workflows/rounds.yml"
 
 permissions:
   contents: read
 
 jobs:
   repair-and-build:
-    name: Apply Fix11 and build APK
+    name: Apply and build APK
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
