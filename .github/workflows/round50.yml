@@ -1906,6 +1906,17 @@ jobs:
         run: |
           python3 round168_navutils_parent_lookup_exception_fix.py .
 
+      - name: Validate Round169 NavUtils parent lookup exception bridge
+        shell: bash
+        run: |
+          python3 -m py_compile round169_navutils_parent_lookup_exception_bridge.py
+          python3 round169_navutils_parent_lookup_exception_bridge.py . --check-only
+
+      - name: Apply Round169 NavUtils parent lookup exception bridge
+        shell: bash
+        run: |
+          python3 round169_navutils_parent_lookup_exception_bridge.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
