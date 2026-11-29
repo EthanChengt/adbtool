@@ -92,6 +92,7 @@ on:
       - "round178_transition_manager_predraw_matching_restore.py"
       - "round179_change_bounds_resize_position_animator_fix.py"
       - "round180_material_dropdown_background_mode_guard_fix.py"
+      - "round181_fab_api21_translation_z_state_fix.py"
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -2047,6 +2048,17 @@ jobs:
         shell: bash
         run: |
           python3 round180_material_dropdown_background_mode_guard_fix.py .
+
+      - name: Validate Round181 FloatingActionButton API21 translationZ
+        shell: bash
+        run: |
+          python3 -m py_compile round181_fab_api21_translation_z_state_fix.py
+          python3 round181_fab_api21_translation_z_state_fix.py . --check-only
+
+      - name: Apply Round181 FloatingActionButton API21 translationZ
+        shell: bash
+        run: |
+          python3 round181_fab_api21_translation_z_state_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
