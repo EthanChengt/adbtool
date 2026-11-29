@@ -16,6 +16,8 @@ def main():
     original = path.read_text(encoding="utf-8")
     start = original.find("public static void m1491b(")
     end = original.find("\n    /* JADX", start + 1)
+    if end < 0:
+        end = original.find("\n}", start + 1)
     if start < 0 or end < 0:
         raise SystemExit("Missing C0371b.m1491b method boundaries")
     method = original[start:end]
