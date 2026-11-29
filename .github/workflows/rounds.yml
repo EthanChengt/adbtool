@@ -120,6 +120,7 @@ on:
       - "round206_bytebuffer_bitmap_decoder_ioexception_boundary_fix.py"
       - "round207_bytebuffer_image_decoder_ioexception_boundary_fix.py"
       - "round208_bitmap_drawable_decoder_ioexception_boundary_fix.py"
+      - "round209_parcel_file_descriptor_bitmap_decoder_ioexception_boundary_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2383,6 +2384,18 @@ jobs:
         shell: bash
         run: |
           python3 round208_bitmap_drawable_decoder_ioexception_boundary_fix.py .
+
+      - name: Validate Round209 ParcelFileDescriptor bitmap decoder IOException boundary
+        shell: bash
+        run: |
+          python3 -m py_compile round209_parcel_file_descriptor_bitmap_decoder_ioexception_boundary_fix.py
+          python3 round209_parcel_file_descriptor_bitmap_decoder_ioexception_boundary_fix.py . --check-only
+
+      - name: Apply Round209 ParcelFileDescriptor bitmap decoder IOException boundary
+        shell: bash
+        run: |
+          python3 round209_parcel_file_descriptor_bitmap_decoder_ioexception_boundary_fix.py .
+
 
 
       - name: Set up JDK 17
