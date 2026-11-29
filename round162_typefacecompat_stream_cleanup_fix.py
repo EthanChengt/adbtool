@@ -25,6 +25,8 @@ def patch_method(source, signature, old, new, label):
         raise SystemExit(f"Missing {label} method")
     end = source.find("\n    /* JADX", start + len(signature))
     if end < 0:
+        end = source.find("\n}", start + len(signature))
+    if end < 0:
         raise SystemExit(f"Missing {label} method end")
     method = source[start:end]
     if new in method:
