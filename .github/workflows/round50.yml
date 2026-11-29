@@ -89,6 +89,7 @@ on:
       - "round175_animated_state_list_transition_control_flow_fix.py"
       - "round176_cascading_menu_root_popup_fallback_fix.py"
       - "round177_transition_values_change_detection_fix.py"
+      - "round178_transition_manager_predraw_matching_restore.py"
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -2011,6 +2012,17 @@ jobs:
         shell: bash
         run: |
           python3 round177_transition_values_change_detection_fix.py .
+
+      - name: Validate Round178 TransitionManager pre-draw matching
+        shell: bash
+        run: |
+          python3 -m py_compile round178_transition_manager_predraw_matching_restore.py
+          python3 round178_transition_manager_predraw_matching_restore.py . --check-only
+
+      - name: Apply Round178 TransitionManager pre-draw matching
+        shell: bash
+        run: |
+          python3 round178_transition_manager_predraw_matching_restore.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
