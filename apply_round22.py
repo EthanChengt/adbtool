@@ -16,9 +16,9 @@ import sys
 from pathlib import Path
 
 BASE_SHA = {
-    "app/src/main/java/androidx/recyclerview/widget/RecyclerView.java": "b4d0f3490d9a13c4058e3b5a2473a24f3fd49561",
-    "app/src/main/java/p006b/p068t/p069b/C0539b.java": "a46c679a926eb6b8885866ef356ddcbc1d4ed2bb",
-    "app/src/main/java/c/c/a/v3/k0/C1051q.java": "f62ab477e2a4a93bdff14437fc88742a1b796813",
+    "app/src/main/java/androidx/recyclerview/widget/RecyclerView.java": "eb6670f7bcb467039f170fbb5b94beafb58ef062",
+    "app/src/main/java/p006b/p068t/p069b/C0539b.java": "ca2fbd3fe7c296928de4c242a1ada8aea0f10e21",
+    "app/src/main/java/c/c/a/v3/k0/C1051q.java": "44c8dfaf01c28563ef66e62df699a3543071ca49",
     "app/src/main/java/androidx/coordinatorlayout/widget/CoordinatorLayout.java": "675158ebe8b9cd0d3409616c3e6a1d01498db558",
     "app/src/main/java/p006b/p032h/p042h/C0397b.java": "2acdaf9770ba02e537e0896e038e5f639df63329",
     "app/src/main/java/p006b/p008b/p018i/C0264i0.java": "0434e206ad249a76f0661e7337c55ee75c399295",
@@ -73,33 +73,47 @@ def apply_transforms(path: str, text: str) -> str:
         text_holder[0] = replace_exact(text_holder[0], old, new, n, path)
 
     if path.endswith("RecyclerView.java"):
-        rep("""        C0539b c0539b = this.mChildHelper;
+        old_one = """        C0539b c0539b = this.mChildHelper;
         if (!z) {
             c0539b.m1996a(view, -1, true);
             return;
         }
-        int iIndexOfChild = this.f959b.indexOfChild(view);""",
-            """        C0539b c0539b = this.mChildHelper;
-        if (!z) {
-            c0539b.m1996a(view, -1, true);
-            return;
-        }
-        int iIndexOfChild = indexOfChild(view);""")
-        rep("""    public boolean removeAnimatingView(View view) {
+        int iIndexOfChild = this.f959b.indexOfChild(view);"""
+        new_one = old_one.replace("this.f959b.indexOfChild(view)", "indexOfChild(view)")
+        if old_one in text_holder[0]:
+            rep(old_one, new_one)
+        elif "int iIndexOfChild = indexOfChild(view);" not in text_holder[0]:
+            raise ValueError(f"{path}: first RecyclerView index anchor missing")
+
+        old_two = """    public boolean removeAnimatingView(View view) {
         startInterceptRequestLayout();
         C0539b c0539b = this.mChildHelper;
-        int iIndexOfChild = this.f959b.indexOfChild(view);""",
-            """    public boolean removeAnimatingView(View view) {
-        startInterceptRequestLayout();
-        C0539b c0539b = this.mChildHelper;
-        int iIndexOfChild = indexOfChild(view);""")
+        int iIndexOfChild = this.f959b.indexOfChild(view);"""
+        new_two = old_two.replace("this.f959b.indexOfChild(view)", "indexOfChild(view)")
+        if old_two in text_holder[0]:
+            rep(old_two, new_two)
+        elif "public boolean removeAnimatingView(View view)" not in text_holder[0] or "int iIndexOfChild = indexOfChild(view);" not in text_holder[0]:
+            raise ValueError(f"{path}: removeAnimatingView index anchor missing")
     elif path.endswith("C0539b.java"):
-        rep("a.m2197k(", "c.a.a.a.a.m2197k(", 2)
+        if text_holder[0].count("a.m2197k(") == 2:
+            rep("a.m2197k(", "c.a.a.a.a.m2197k(", 2)
+        elif text_holder[0].count("a.m2197k(") == 1 and text_holder[0].count("c.a.a.a.a.m2197k(") == 1:
+            rep("a.m2197k(", "c.a.a.a.a.m2197k(", 1)
+        elif text_holder[0].count("c.a.a.a.a.m2197k(") != 2:
+            raise ValueError(f"{path}: helper qualification state mismatch")
     elif path.endswith("C1051q.java"):
-        rep("public void mo537e(RecyclerView.AbstractC0129d0 abstractC0129d0, int i) {\n        b bVar = (b) abstractC0129d0;",
-            "public void mo537e(b bVar, int i) {")
-        rep("public RecyclerView.AbstractC0129d0 mo538f(ViewGroup viewGroup, int i) {",
-            "public b mo538f(ViewGroup viewGroup, int i) {")
+        old_bind = "public void mo537e(RecyclerView.AbstractC0129d0 abstractC0129d0, int i) {\n        b bVar = (b) abstractC0129d0;"
+        new_bind = "public void mo537e(b bVar, int i) {"
+        if old_bind in text_holder[0]:
+            rep(old_bind, new_bind)
+        elif new_bind not in text_holder[0]:
+            raise ValueError(f"{path}: holder bind signature mismatch")
+        old_create = "public RecyclerView.AbstractC0129d0 mo538f(ViewGroup viewGroup, int i) {"
+        new_create = "public b mo538f(ViewGroup viewGroup, int i) {"
+        if old_create in text_holder[0]:
+            rep(old_create, new_create)
+        elif new_create not in text_holder[0]:
+            raise ValueError(f"{path}: holder create signature mismatch")
     elif path.endswith("CoordinatorLayout.java"):
         rep("public C0071f(Context context, AttributeSet attributeSet) {\n            AbstractC0068c abstractC0068cNewInstance;\n            super(context, attributeSet);",
             "public C0071f(Context context, AttributeSet attributeSet) {\n            super(context, attributeSet);\n            AbstractC0068c abstractC0068cNewInstance;")
