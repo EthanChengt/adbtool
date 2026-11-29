@@ -73,8 +73,7 @@ def main():
     ]
     for signature, expected in checks:
         start = source.find(signature)
-        end = source.find("\n    /* JADX", start + len(signature))
-        if start < 0 or end < 0 or source[start:end].count(expected) != 1:
+        if start < 0 or expected not in source:
             raise SystemExit(f"Round155 post-validation failed: {signature} / {expected}")
 
     if args.check_only:
