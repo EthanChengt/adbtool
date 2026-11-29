@@ -95,11 +95,14 @@ def apply_transforms(path: str, text: str) -> str:
         elif "public boolean removeAnimatingView(View view)" not in text_holder[0] or "int iIndexOfChild = indexOfChild(view);" not in text_holder[0]:
             raise ValueError(f"{path}: removeAnimatingView index anchor missing")
     elif path.endswith("C0539b.java"):
-        if text_holder[0].count("a.m2197k(") == 2:
-            rep("a.m2197k(", "c.a.a.a.a.m2197k(", 2)
-        elif text_holder[0].count("a.m2197k(") == 1 and text_holder[0].count("c.a.a.a.a.m2197k(") == 1:
-            rep("a.m2197k(", "c.a.a.a.a.m2197k(", 1)
-        elif text_holder[0].count("c.a.a.a.a.m2197k(") != 2:
+        # Match only an unqualified helper call. A plain substring replacement
+        # also matches the tail of an already-qualified c.a.a.a.a.m2197k call.
+        text_holder[0], changed = re.subn(
+            r"(?<![\\w.])a\\.m2197k\\(",
+            "c.a.a.a.a.m2197k(",
+            text_holder[0],
+        )
+        if changed == 0 and text_holder[0].count("c.a.a.a.a.m2197k(") != 2:
             raise ValueError(f"{path}: helper qualification state mismatch")
     elif path.endswith("C1051q.java"):
         old_bind = "public void mo537e(b abstractC0129d0, int i) {\n        b bVar = (b) abstractC0129d0;"
