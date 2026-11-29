@@ -82,6 +82,7 @@ on:
       - 'round124_unlockactivity_cancelled_runnable_constructor_fix.py'
       - 'round125_connectactivity_ip_listener_constructor_and_local_init_fix.py'
       - 'round126_fastbootactivity_reboot_listener_constructor_fix.py'
+      - "round171_vectordrawable_render_loop_and_xml_fix.py"
       - ".github/workflows/round50.yml"
 
 permissions:
