@@ -1895,6 +1895,17 @@ jobs:
         run: |
           python3 round167_bidi_scan_termination_fix.py .
 
+      - name: Validate Round168 NavUtils parent lookup exception contract fix
+        shell: bash
+        run: |
+          python3 -m py_compile round168_navutils_parent_lookup_exception_fix.py
+          python3 round168_navutils_parent_lookup_exception_fix.py . --check-only
+
+      - name: Apply Round168 NavUtils parent lookup exception contract fix
+        shell: bash
+        run: |
+          python3 round168_navutils_parent_lookup_exception_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
