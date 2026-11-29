@@ -1807,6 +1807,17 @@ jobs:
         run: |
           python3 round159_appcompat_delegate_definite_assignment_fix.py .
 
+      - name: Validate Round160 FontFamily reflection helper exception contract fix
+        shell: bash
+        run: |
+          python3 -m py_compile round160_fontfamily_reflection_helper_exception_fix.py
+          python3 round160_fontfamily_reflection_helper_exception_fix.py . --check-only
+
+      - name: Apply Round160 FontFamily reflection helper exception contract fix
+        shell: bash
+        run: |
+          python3 round160_fontfamily_reflection_helper_exception_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
