@@ -1928,7 +1928,7 @@ jobs:
         run: |
           python3 round170_swiperefresh_delay_default_fix.py .
 
-      - name: Validate Round171 VectorDrawableCompat render loop and XML exception repair
+      - name: Validate Round171 VectorDrawableCompat render loop and XML exception repair (I/O catch)
         shell: bash
         run: |
           python3 -m py_compile round171_vectordrawable_render_loop_and_xml_fix.py
