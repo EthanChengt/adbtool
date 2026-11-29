@@ -118,6 +118,7 @@ on:
       - "round204_gif_bytebuffer_header_probe_ioexception_fix.py"
       - "round205_stream_gif_decoder_ioexception_boundary_fix.py"
       - "round206_bytebuffer_bitmap_decoder_ioexception_boundary_fix.py"
+      - "round207_bytebuffer_image_decoder_ioexception_boundary_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2359,6 +2360,17 @@ jobs:
         shell: bash
         run: |
           python3 round206_bytebuffer_bitmap_decoder_ioexception_boundary_fix.py .
+
+      - name: Validate Round207 ByteBuffer ImageDecoder IOException boundary
+        shell: bash
+        run: |
+          python3 -m py_compile round207_bytebuffer_image_decoder_ioexception_boundary_fix.py
+          python3 round207_bytebuffer_image_decoder_ioexception_boundary_fix.py . --check-only
+
+      - name: Apply Round207 ByteBuffer ImageDecoder IOException boundary
+        shell: bash
+        run: |
+          python3 round207_bytebuffer_image_decoder_ioexception_boundary_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
