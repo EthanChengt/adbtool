@@ -98,7 +98,7 @@ def apply_transforms(path: str, text: str) -> str:
         # Match only an unqualified helper call. A plain substring replacement
         # also matches the tail of an already-qualified c.a.a.a.a.m2197k call.
         text_holder[0], changed = re.subn(
-            r"(?<![\\w.])a\\.m2197k\\(",
+            r"(?<![\w.])a\.m2197k\(",
             "c.a.a.a.a.m2197k(",
             text_holder[0],
         )
