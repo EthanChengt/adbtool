@@ -85,6 +85,7 @@ on:
       - "round171_vectordrawable_render_loop_and_xml_fix.py"
       - "round172_animator_depth_initialization_fix.py"
       - "round173_animated_vector_inflate_checked_exceptions_fix.py"
+      - "round174_suggestions_adapter_drawable_local_init_fix.py"
       - ".github/workflows/round50.yml"
 
 permissions:
@@ -1963,6 +1964,17 @@ jobs:
         shell: bash
         run: |
           python3 round173_animated_vector_inflate_checked_exceptions_fix.py .
+
+      - name: Validate Round174 SuggestionsAdapter drawable initialization
+        shell: bash
+        run: |
+          python3 -m py_compile round174_suggestions_adapter_drawable_local_init_fix.py
+          python3 round174_suggestions_adapter_drawable_local_init_fix.py . --check-only
+
+      - name: Apply Round174 SuggestionsAdapter drawable initialization
+        shell: bash
+        run: |
+          python3 round174_suggestions_adapter_drawable_local_init_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
