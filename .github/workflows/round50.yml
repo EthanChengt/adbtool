@@ -1840,6 +1840,17 @@ jobs:
         run: |
           python3 round162_typefacecompat_stream_cleanup_fix.py .
 
+      - name: Validate Round163 font worker interruption contract fix
+        shell: bash
+        run: |
+          python3 -m py_compile round163_fontworker_interruption_contract_fix.py
+          python3 round163_fontworker_interruption_contract_fix.py . --check-only
+
+      - name: Apply Round163 font worker interruption contract fix
+        shell: bash
+        run: |
+          python3 round163_fontworker_interruption_contract_fix.py .
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
