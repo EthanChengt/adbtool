@@ -40,9 +40,9 @@ def main():
     # zero-weight branches that do not select a specialized coefficient.
     source = patch_method(source, "public static void m1194b(",
         [
-            ("                c0323bM1315m.f2214b = 0.0f;",
-             "                c0323bM1315m.f2214b = 0.0f;\n                c0322a = c0323bM1315m.f2215c;\n                f = -1.0f;",
-             "row coefficient defaults"),
+            ("                        c0323bM1315m.f2214b = 0.0f;\n                        if (f5 != 0.0f || f7 == f8) {",
+             "                        c0323bM1315m.f2214b = 0.0f;\n                        c0322a = c0323bM1315m.f2215c;\n                        f = -1.0f;\n                        if (f5 != 0.0f || f7 == f8) {",
+             "zero-weight row coefficient defaults"),
             ("                        C0331c c0331c17 = c0332d16.f2296A[i2];",
              "                        c0331c2 = c0332d17.f2296A[i2 + 1];\n                        C0331c c0331c17 = c0332d16.f2296A[i2];",
              "previous trailing anchor"),
