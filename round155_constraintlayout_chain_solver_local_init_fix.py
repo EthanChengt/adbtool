@@ -36,13 +36,6 @@ def main():
         [("        C0332d.a aVar;", "        C0332d.a aVar = C0332d.a.MATCH_CONSTRAINT;", "chain style local")],
         "m1193a")
 
-    source = patch_method(source, "public static void m1194b(",
-        [
-            ("        C0322a c0322a;", "        C0322a c0322a;", "equation local"),
-            ("        C0323bMISSING", "        C0323bMISSING", "unused sentinel")
-        ],
-        "m1194b") if False else source
-
     # Assign row defaults immediately after creating the row, before the
     # zero-weight branches that do not select a specialized coefficient.
     source = patch_method(source, "public static void m1194b(",
@@ -51,7 +44,7 @@ def main():
              "                c0323bM1315m.f2214b = 0.0f;\n                c0322a = c0323bM1315m.f2215c;\n                f = -1.0f;",
              "row coefficient defaults"),
             ("                        C0331c c0331c17 = c0332d16.f2296A[i2];",
-             "                        C0331c c0331c2 = c0332d17.f2296A[i2 + 1];\n                        C0331c c0331c17 = c0332d16.f2296A[i2];",
+             "                        c0331c2 = c0332d17.f2296A[i2 + 1];\n                        C0331c c0331c17 = c0332d16.f2296A[i2];",
              "previous trailing anchor"),
             ("        C0328g c0328g5;",
              "        C0328g c0328g5 = null;",
@@ -72,7 +65,7 @@ def main():
     checks = [
         ("public static void m1193a(", "C0332d.a aVar = C0332d.a.MATCH_CONSTRAINT;"),
         ("public static void m1194b(", "c0322a = c0323bM1315m.f2215c;"),
-        ("public static void m1194b(", "C0331c c0331c2 = c0332d17.f2296A[i2 + 1];"),
+        ("public static void m1194b(", "c0331c2 = c0332d17.f2296A[i2 + 1];"),
         ("public static void m1194b(", "C0328g c0328g5 = null;"),
         ("public static void m1200h(", "int iM1336b = 0;"),
         ("public static boolean m1201i(", "int i = 0;"),
