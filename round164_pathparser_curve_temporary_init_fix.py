@@ -21,11 +21,11 @@ def main():
     if start < 0 or end < 0:
         raise SystemExit("Missing C0371b.m1491b method boundaries")
     method = original[start:end]
-    old = """            float f23 = fArr2[4];
-            float f24 = fArr2[5];
-            switch (c5) {"""
-    new = """            float f23 = fArr2[4];
-            float f24 = fArr2[5];
+    old = """            float f27 = f19;
+            float f28 = f20;
+            int i4 = 0;"""
+    new = """            float f27 = f19;
+            float f28 = f20;
             f = f27;
             f2 = f28;
             f3 = f28;
@@ -34,7 +34,7 @@ def main():
             f6 = f27;
             f7 = 0.0f;
             f10 = 0.0f;
-            switch (c5) {"""
+            int i4 = 0;"""
     if new not in method:
         if method.count(old) != 1:
             raise SystemExit("Expected one PathParser current-point initialization anchor")
