@@ -522,7 +522,7 @@ public final class C0625a implements Closeable {
     }
 
     /* JADX INFO: renamed from: k */
-    public final void m2251k() {
+    public final void m2251k() throws IOException {
         C0626b c0626b = new C0626b(new FileInputStream(this.f3835c), C0627c.f3868a);
         try {
             String strM2260b = c0626b.m2260b();
