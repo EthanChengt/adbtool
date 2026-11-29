@@ -52,7 +52,7 @@ def main():
         return c0608g;""",
         "m2154a XML exception bridge")
 
-    if "gVar = gVar2;" not in source or "catch (XmlPullParserException e)" not in source:
+    if "gVar = gVar2;" not in source or "catch (XmlPullParserException | IOException e)" not in source:
         raise SystemExit("Round171 post-validation failed")
     if args.check_only:
         print(f"Round171 validation passed: {path}")
