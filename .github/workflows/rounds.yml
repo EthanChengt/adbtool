@@ -109,6 +109,7 @@ on:
       - "round195_disk_cache_wrapper_open_io_exception_fix.py"
       - "round196_input_stream_rewinder_reset_exception_bridge.py"
       - "round197_glide_image_header_parser_io_exception_bridge.py"
+      - "round198_asset_fetcher_open_fd_io_exception_contract_fix.py"
       - ".github/workflows/rounds.yml"
 
 permissions:
@@ -2251,6 +2252,17 @@ jobs:
         shell: bash
         run: |
           python3 round197_glide_image_header_parser_io_exception_bridge.py .
+
+      - name: Validate Round198 asset fetcher IOException contract
+        shell: bash
+        run: |
+          python3 -m py_compile round198_asset_fetcher_open_fd_io_exception_contract_fix.py
+          python3 round198_asset_fetcher_open_fd_io_exception_contract_fix.py . --check-only
+
+      - name: Apply Round198 asset fetcher IOException contract
+        shell: bash
+        run: |
+          python3 round198_asset_fetcher_open_fd_io_exception_contract_fix.py .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
