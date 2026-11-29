@@ -17,8 +17,36 @@ android {
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 
+    // Stable signing is supplied by GitHub Actions secrets. Never commit the
+    // private keystore into this repository.
+    def signingStore = System.getenv("ADBTOOL_KEYSTORE_FILE")
+    def signingStorePassword = System.getenv("ADBTOOL_KEYSTORE_PASSWORD")
+    def signingAlias = System.getenv("ADBTOOL_KEY_ALIAS")
+    def signingKeyPassword = System.getenv("ADBTOOL_KEY_PASSWORD")
+    def hasStableSigning = [signingStore, signingStorePassword, signingAlias, signingKeyPassword]
+            .every { it != null && !it.trim().isEmpty() }
+
+    signingConfigs {
+        if (hasStableSigning) {
+            stable {
+                storeFile file(signingStore)
+                storePassword signingStorePassword
+                keyAlias signingAlias
+                keyPassword signingKeyPassword
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            if (hasStableSigning) {
+                signingConfig signingConfigs.stable
+            }
+        }
         release {
+            if (hasStableSigning) {
+                signingConfig signingConfigs.stable
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
