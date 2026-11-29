@@ -8,6 +8,7 @@ on:
       - "apply_round22.py"
       - "app/src/main/java/c/c/a/w2.java"
       - "app/src/main/java/p006b/p008b/p018i/C0274n0.java"
+      - "app/src/main/java/b/b/i/c1.java"
       - "round29_fix1.py"
       - "round31_java_compile_fix1.py"
       - "round46_c0295y_i5_init_fix.py"
