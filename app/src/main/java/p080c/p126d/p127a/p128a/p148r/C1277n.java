@@ -77,21 +77,28 @@ public final class C1277n {
     /* JADX WARN: Code duplicated, block: B:11:0x001c A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:12:0x001d  */
     /* JADX INFO: renamed from: c */
-    public static void m2945c(Context context, int[] iArr, String str) {
-        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(iArr);
-        boolean z = false;
-        for (int i = 0; i < iArr.length; i++) {
-            if (!typedArrayObtainStyledAttributes.hasValue(i)) {
-                typedArrayObtainStyledAttributes.recycle();
-                if (z) {
-                    throw new IllegalArgumentException(a.m2202p("The style on this component requires your app theme to be ", str, " (or a descendant)."));
+    public static void m2945c(Context context, int[] attrs, String requiredTheme) {
+        TypedArray values = context.obtainStyledAttributes(attrs);
+        boolean missingAttribute = false;
+        try {
+            for (int i = 0; i < attrs.length; i++) {
+                if (!values.hasValue(i)) {
+                    missingAttribute = true;
+                    break;
                 }
             }
+        } finally {
+            values.recycle();
         }
-        typedArrayObtainStyledAttributes.recycle();
-        z = true;
-        if (z) {
-            throw new IllegalArgumentException(a.m2202p("The style on this component requires your app theme to be ", str, " (or a descendant)."));
+
+        if (missingAttribute) {
+            throw new IllegalArgumentException(
+                    a.m2202p(
+                            "The style on this component requires your app theme to be ",
+                            requiredTheme,
+                            " (or a descendant)."
+                    )
+            );
         }
     }
 
