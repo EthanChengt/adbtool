@@ -742,24 +742,29 @@ def patch_layout_inflater_factory(s: str) -> str:
         "m2191e(",
         "AppCompat helper call corrupted by inner-class shadowing",
     )
-    s = replace_once_or_done(
-        s,
-        """        } catch (IllegalAccessException e2) {
+    # The launcher sub-decor method may already have been reconstructed with
+    # a single selected root view. In that implementation the old JADX catch
+    # blocks no longer exist, so this historical exception-variable repair is
+    # already superseded and must be treated as complete.
+    if "ViewGroup subDecor;" not in s:
+        s = replace_once_or_done(
+            s,
+            """        } catch (IllegalAccessException e2) {
             e = e2;
             Log.d("ViewUtils", "Could not invoke makeOptionalFitsSystemWindows", e);""",
-        """        } catch (IllegalAccessException e2) {
+            """        } catch (IllegalAccessException e2) {
             Log.d("ViewUtils", "Could not invoke makeOptionalFitsSystemWindows", e2);""",
-        "AppCompat makeOptionalFitsSystemWindows IllegalAccessException",
-    )
-    s = replace_once_or_done(
-        s,
-        """        } catch (InvocationTargetException e3) {
+            "AppCompat makeOptionalFitsSystemWindows IllegalAccessException",
+        )
+        s = replace_once_or_done(
+            s,
+            """        } catch (InvocationTargetException e3) {
             e = e3;
             Log.d("ViewUtils", "Could not invoke makeOptionalFitsSystemWindows", e);""",
-        """        } catch (InvocationTargetException e3) {
+            """        } catch (InvocationTargetException e3) {
             Log.d("ViewUtils", "Could not invoke makeOptionalFitsSystemWindows", e3);""",
-        "AppCompat makeOptionalFitsSystemWindows InvocationTargetException",
-    )
+            "AppCompat makeOptionalFitsSystemWindows InvocationTargetException",
+        )
     s = replace_once_or_done(
         s,
         "public void mo807k(Configuration configuration) throws IllegalAccessException {",
