@@ -88,7 +88,7 @@ jobs:
                       raise SystemExit(f"FAIL: no native .so files for {abi}")
                   for name in libs:
                       head = z.read(name)[:20]
-                      if len(head) < 20 or head[:4] != b"\\x7fELF":
+                      if len(head) < 20 or head[:4] != b"\x7fELF":
                           raise SystemExit(f"FAIL: {name} is not an ELF binary")
                       endian = "<" if head[5] == 1 else ">"
                       machine = struct.unpack(endian + "H", head[18:20])[0]
