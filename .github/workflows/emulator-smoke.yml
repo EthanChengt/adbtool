@@ -152,6 +152,26 @@ jobs:
           }
           trap collect_diagnostics EXIT
 
+          echo "Waiting for Android package manager and activity manager services (up to 10 minutes)..."
+          service_deadline=$((SECONDS + 600))
+          package_ready=""
+          while [ "$SECONDS" -lt "$service_deadline" ]; do
+            package_output="$(adb -s emulator-5554 shell cmd package list packages 2>&1 || true)"
+            activity_output="$(adb -s emulator-5554 shell cmd activity get-config 2>&1 || true)"
+            if [[ "$package_output" == *"package:"* ]] && [[ "$activity_output" != *"Can't find service"* ]] && [[ "$activity_output" != *"Failure calling service"* ]]; then
+              package_ready=1
+              break
+            fi
+            echo "Android framework services are still initializing..."
+            sleep 10
+          done
+          if [ "$package_ready" != "1" ]; then
+            echo "::error::Package/activity services did not become ready after Android boot."
+            adb -s emulator-5554 logcat -d -v threadtime > emulator-diagnostics/preinstall-logcat.txt 2>&1 || true
+            adb -s emulator-5554 shell getprop > emulator-diagnostics/preinstall-getprop.txt 2>&1 || true
+            exit 1
+          fi
+          echo "Android package and activity services are ready."
           adb -s emulator-5554 install -r "$APK_PATH" || exit 1
           adb -s emulator-5554 shell am force-stop adb.tool || true
           adb -s emulator-5554 shell am start -W -n adb.tool/com.didjdk.adbhelper.ConnectActivity 2>&1 | tee emulator-diagnostics/activity-start.txt || exit 1
