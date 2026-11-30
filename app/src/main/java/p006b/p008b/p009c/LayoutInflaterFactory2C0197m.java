@@ -1296,170 +1296,182 @@ public class LayoutInflaterFactory2C0197m extends AbstractC0196l implements C022
     /* JADX WARN: Type inference failed for: r3v28, types: [java.lang.reflect.Method] */
     /* JADX INFO: renamed from: J */
     public final void m831J() {
-        ViewGroup r1 = null;
-        ViewGroup r2 = null;
-        ViewGroup viewGroup = null;
-        ViewGroup viewGroup2 = null;
         int[] iArr = C0184b.f1209j;
         if (this.f1297t) {
             return;
         }
-        TypedArray typedArrayObtainStyledAttributes = this.f1282e.obtainStyledAttributes(iArr);
-        if (!typedArrayObtainStyledAttributes.hasValue(115)) {
-            typedArrayObtainStyledAttributes.recycle();
+
+        TypedArray typedArray = this.f1282e.obtainStyledAttributes(iArr);
+        if (!typedArray.hasValue(115)) {
+            typedArray.recycle();
             throw new IllegalStateException("You need to use a Theme.AppCompat theme (or descendant) with this activity.");
         }
-        if (typedArrayObtainStyledAttributes.getBoolean(124, false)) {
+        if (typedArray.getBoolean(124, false)) {
             mo815t(1);
-        } else if (typedArrayObtainStyledAttributes.getBoolean(115, false)) {
+        } else if (typedArray.getBoolean(115, false)) {
             mo815t(108);
         }
-        if (typedArrayObtainStyledAttributes.getBoolean(116, false)) {
+        if (typedArray.getBoolean(116, false)) {
             mo815t(109);
         }
-        if (typedArrayObtainStyledAttributes.getBoolean(117, false)) {
+        if (typedArray.getBoolean(117, false)) {
             mo815t(10);
         }
-        this.f1258C = typedArrayObtainStyledAttributes.getBoolean(0, false);
-        typedArrayObtainStyledAttributes.recycle();
+        this.f1258C = typedArray.getBoolean(0, false);
+        typedArray.recycle();
+
         m832K();
         this.f1283f.getDecorView();
-        LayoutInflater layoutInflaterFrom = LayoutInflater.from(this.f1282e);
+        LayoutInflater inflater = LayoutInflater.from(this.f1282e);
+        ViewGroup subDecor;
+
         if (this.f1259D) {
-            r1 = (ViewGroup) layoutInflaterFrom.inflate(this.f1257B ? com.didjdk.adbhelper.R.layout.w : com.didjdk.adbhelper.R.layout.v, (ViewGroup) null);
+            subDecor = (ViewGroup) inflater.inflate(
+                    this.f1257B ? com.didjdk.adbhelper.R.layout.w : com.didjdk.adbhelper.R.layout.v,
+                    (ViewGroup) null);
             if (Build.VERSION.SDK_INT >= 21) {
-                C0418m.m1579v(r1, new C0198n(this));
+                C0418m.m1579v(subDecor, new C0198n(this));
             } else {
-                ((InterfaceC0260g0) r1).setOnFitSystemWindowsListener(new C0199o(this));
+                ((InterfaceC0260g0) subDecor).setOnFitSystemWindowsListener(new C0199o(this));
             }
         } else if (this.f1258C) {
-            viewGroup2 = (ViewGroup) layoutInflaterFrom.inflate(com.didjdk.adbhelper.R.layout.m, (ViewGroup) null);
+            subDecor = (ViewGroup) inflater.inflate(com.didjdk.adbhelper.R.layout.m, (ViewGroup) null);
             this.f1256A = false;
             this.f1303z = false;
         } else if (this.f1303z) {
             TypedValue typedValue = new TypedValue();
             this.f1282e.getTheme().resolveAttribute(com.didjdk.adbhelper.R.attr.j, typedValue, true);
-            viewGroup = (ViewGroup) LayoutInflater.from(typedValue.resourceId != 0 ? new C0217c(this.f1282e, typedValue.resourceId) : this.f1282e).inflate(com.didjdk.adbhelper.R.layout.x, (ViewGroup) null);
-            InterfaceC0249c0 interfaceC0249c0 = (InterfaceC0249c0) viewGroup.findViewById(com.didjdk.adbhelper.R.id.de);
-            this.f1289l = interfaceC0249c0;
-            interfaceC0249c0.setWindowCallback(m836O());
+            Context actionBarContext = typedValue.resourceId != 0
+                    ? new C0217c(this.f1282e, typedValue.resourceId)
+                    : this.f1282e;
+            subDecor = (ViewGroup) LayoutInflater.from(actionBarContext)
+                    .inflate(com.didjdk.adbhelper.R.layout.x, (ViewGroup) null);
+            InterfaceC0249c0 decorContentParent =
+                    (InterfaceC0249c0) subDecor.findViewById(com.didjdk.adbhelper.R.id.de);
+            if (decorContentParent == null) {
+                throw new IllegalStateException("AppCompat action-bar layout is missing its decor content parent.");
+            }
+            this.f1289l = decorContentParent;
+            decorContentParent.setWindowCallback(m836O());
             if (this.f1256A) {
-                this.f1289l.mo43k(109);
+                decorContentParent.mo43k(109);
             }
             if (this.f1301x) {
-                this.f1289l.mo43k(2);
+                decorContentParent.mo43k(2);
             }
-            r2 = viewGroup;
             if (this.f1302y) {
-                this.f1289l.mo43k(5);
+                decorContentParent.mo43k(5);
             }
         } else {
-            r2 = null;
+            subDecor = null;
         }
-        if (r2 == null) {
-            r2 = r1;
-            r2 = r1;
-            r2 = viewGroup;
-            r2 = viewGroup2;
-            StringBuilder sbM2191e = c.a.a.a.c.a.a.a.a.m2191e("AppCompat does not support the current theme features: { windowActionBar: ");
-            sbM2191e.append(this.f1303z);
-            sbM2191e.append(", windowActionBarOverlay: ");
-            sbM2191e.append(this.f1256A);
-            sbM2191e.append(", android:windowIsFloating: ");
-            sbM2191e.append(this.f1258C);
-            sbM2191e.append(", windowActionModeOverlay: ");
-            sbM2191e.append(this.f1257B);
-            sbM2191e.append(", windowNoTitle: ");
-            sbM2191e.append(this.f1259D);
-            sbM2191e.append(" }");
-            throw new IllegalArgumentException(sbM2191e.toString());
+
+        if (subDecor == null) {
+            StringBuilder message = c.a.a.a.c.a.a.a.a.m2191e(
+                    "AppCompat does not support the current theme features: { windowActionBar: ");
+            message.append(this.f1303z);
+            message.append(", windowActionBarOverlay: ");
+            message.append(this.f1256A);
+            message.append(", android:windowIsFloating: ");
+            message.append(this.f1258C);
+            message.append(", windowActionModeOverlay: ");
+            message.append(this.f1257B);
+            message.append(", windowNoTitle: ");
+            message.append(this.f1259D);
+            message.append(" }");
+            throw new IllegalArgumentException(message.toString());
         }
-        r2 = r1;
-        r2 = r1;
-        r2 = viewGroup;
+
         if (this.f1289l == null) {
-            r2 = viewGroup2;
-            this.f1299v = (TextView) r2.findViewById(com.didjdk.adbhelper.R.id.p9);
+            this.f1299v = (TextView) subDecor.findViewById(com.didjdk.adbhelper.R.id.p9);
         }
-        r2 = viewGroup2;
-        Method method = C0253d1.f1815a;
+
         try {
-            Method method2 = r2.getClass().getMethod("makeOptionalFitsSystemWindows", new Class[0]);
-            if (!method2.isAccessible()) {
-                method2.setAccessible(true);
+            Method optionalFitsMethod =
+                    subDecor.getClass().getMethod("makeOptionalFitsSystemWindows", new Class[0]);
+            if (!optionalFitsMethod.isAccessible()) {
+                optionalFitsMethod.setAccessible(true);
             }
-            method2.invoke(r2, new Object[0]);
-        } catch (IllegalAccessException e2) {
-            e = e2;
+            optionalFitsMethod.invoke(subDecor, new Object[0]);
+        } catch (IllegalAccessException e) {
             Log.d("ViewUtils", "Could not invoke makeOptionalFitsSystemWindows", e);
-        } catch (NoSuchMethodException unused) {
+        } catch (NoSuchMethodException e) {
             Log.d("ViewUtils", "Could not find method makeOptionalFitsSystemWindows. Oh well...");
-        } catch (InvocationTargetException e3) {
-            e = e3;
+        } catch (InvocationTargetException e) {
             Log.d("ViewUtils", "Could not invoke makeOptionalFitsSystemWindows", e);
         }
-        ContentFrameLayout contentFrameLayout = (ContentFrameLayout) r2.findViewById(com.didjdk.adbhelper.R.id.aq);
-        ViewGroup viewGroup3 = (ViewGroup) this.f1283f.findViewById(R.id.content);
-        if (viewGroup3 != null) {
-            while (viewGroup3.getChildCount() > 0) {
-                View childAt = viewGroup3.getChildAt(0);
-                viewGroup3.removeViewAt(0);
-                contentFrameLayout.addView(childAt);
+
+        ContentFrameLayout contentFrame =
+                (ContentFrameLayout) subDecor.findViewById(com.didjdk.adbhelper.R.id.aq);
+        if (contentFrame == null) {
+            throw new IllegalStateException("AppCompat sub-decor layout is missing its content frame.");
+        }
+        ViewGroup oldContent = (ViewGroup) this.f1283f.findViewById(R.id.content);
+        if (oldContent != null) {
+            while (oldContent.getChildCount() > 0) {
+                View child = oldContent.getChildAt(0);
+                oldContent.removeViewAt(0);
+                contentFrame.addView(child);
             }
-            viewGroup3.setId(-1);
-            contentFrameLayout.setId(R.id.content);
-            if (viewGroup3 instanceof FrameLayout) {
-                ((FrameLayout) viewGroup3).setForeground(null);
+            oldContent.setId(-1);
+            contentFrame.setId(R.id.content);
+            if (oldContent instanceof FrameLayout) {
+                ((FrameLayout) oldContent).setForeground(null);
             }
         }
-        this.f1283f.setContentView(r2);
-        contentFrameLayout.setAttachListener(new C0200p(this));
-        this.f1298u = r2;
-        Object obj = this.f1281d;
-        CharSequence title = obj instanceof Activity ? ((Activity) obj).getTitle() : this.f1288k;
+
+        this.f1283f.setContentView(subDecor);
+        contentFrame.setAttachListener(new C0200p(this));
+        this.f1298u = subDecor;
+
+        Object host = this.f1281d;
+        CharSequence title = host instanceof Activity ? ((Activity) host).getTitle() : this.f1288k;
         if (!TextUtils.isEmpty(title)) {
-            InterfaceC0249c0 interfaceC0249c1 = this.f1289l;
-            if (interfaceC0249c1 != null) {
-                interfaceC0249c1.setWindowTitle(title);
+            InterfaceC0249c0 decorContentParent = this.f1289l;
+            if (decorContentParent != null) {
+                decorContentParent.setWindowTitle(title);
             } else {
-                AbstractC0185a abstractC0185a = this.f1286i;
-                if (abstractC0185a != null) {
-                    abstractC0185a.mo774r(title);
-                } else {
-                    TextView textView = this.f1299v;
-                    if (textView != null) {
-                        textView.setText(title);
-                    }
+                AbstractC0185a actionBar = this.f1286i;
+                if (actionBar != null) {
+                    actionBar.mo774r(title);
+                } else if (this.f1299v != null) {
+                    this.f1299v.setText(title);
                 }
             }
         }
-        ContentFrameLayout contentFrameLayout2 = (ContentFrameLayout) this.f1298u.findViewById(R.id.content);
+
+        ContentFrameLayout installedContent =
+                (ContentFrameLayout) this.f1298u.findViewById(R.id.content);
         View decorView = this.f1283f.getDecorView();
-        contentFrameLayout2.f249h.set(decorView.getPaddingLeft(), decorView.getPaddingTop(), decorView.getPaddingRight(), decorView.getPaddingBottom());
+        installedContent.f249h.set(
+                decorView.getPaddingLeft(), decorView.getPaddingTop(),
+                decorView.getPaddingRight(), decorView.getPaddingBottom());
         WeakHashMap<View, String> weakHashMap = C0418m.f2718a;
-        if (contentFrameLayout2.isLaidOut()) {
-            contentFrameLayout2.requestLayout();
+        if (installedContent.isLaidOut()) {
+            installedContent.requestLayout();
         }
-        TypedArray typedArrayObtainStyledAttributes2 = this.f1282e.obtainStyledAttributes(iArr);
-        typedArrayObtainStyledAttributes2.getValue(122, contentFrameLayout2.getMinWidthMajor());
-        typedArrayObtainStyledAttributes2.getValue(123, contentFrameLayout2.getMinWidthMinor());
-        if (typedArrayObtainStyledAttributes2.hasValue(120)) {
-            typedArrayObtainStyledAttributes2.getValue(120, contentFrameLayout2.getFixedWidthMajor());
+
+        TypedArray windowAttrs = this.f1282e.obtainStyledAttributes(iArr);
+        windowAttrs.getValue(122, installedContent.getMinWidthMajor());
+        windowAttrs.getValue(123, installedContent.getMinWidthMinor());
+        if (windowAttrs.hasValue(120)) {
+            windowAttrs.getValue(120, installedContent.getFixedWidthMajor());
         }
-        if (typedArrayObtainStyledAttributes2.hasValue(121)) {
-            typedArrayObtainStyledAttributes2.getValue(121, contentFrameLayout2.getFixedWidthMinor());
+        if (windowAttrs.hasValue(121)) {
+            windowAttrs.getValue(121, installedContent.getFixedWidthMinor());
         }
-        if (typedArrayObtainStyledAttributes2.hasValue(118)) {
-            typedArrayObtainStyledAttributes2.getValue(118, contentFrameLayout2.getFixedHeightMajor());
+        if (windowAttrs.hasValue(118)) {
+            windowAttrs.getValue(118, installedContent.getFixedHeightMajor());
         }
-        if (typedArrayObtainStyledAttributes2.hasValue(119)) {
-            typedArrayObtainStyledAttributes2.getValue(119, contentFrameLayout2.getFixedHeightMinor());
+        if (windowAttrs.hasValue(119)) {
+            windowAttrs.getValue(119, installedContent.getFixedHeightMinor());
         }
-        typedArrayObtainStyledAttributes2.recycle();
-        contentFrameLayout2.requestLayout();
+        windowAttrs.recycle();
+        installedContent.requestLayout();
         this.f1297t = true;
-        j jVarM835N = m835N(0);
-        if (this.f1267L || jVarM835N.f1326h != null) {
+
+        j panelState = m835N(0);
+        if (this.f1267L || panelState.f1326h != null) {
             return;
         }
         m838Q(108);
