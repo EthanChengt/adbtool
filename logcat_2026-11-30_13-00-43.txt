@@ -1,0 +1,2477 @@
+[2026-11-30 02:07:18.832 Uid(value=11586):14984:14984 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 14984
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "c.c.a.w2" on path: DexPathList[[zip file "/data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/lib/arm64, /data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "c.c.a.w2" on path: DexPathList[[zip file "/data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/lib/arm64, /data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:07:22.119 Uid(value=11586):15020:15020 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 15020
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "c.c.a.w2" on path: DexPathList[[zip file "/data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/lib/arm64, /data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "c.c.a.w2" on path: DexPathList[[zip file "/data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/lib/arm64, /data/app/~~1Y1pihI3I6IyRQ3wAkUWXg==/adb.tool-xUC5bP-X-W-AeVFkrVSwrQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:17:10.161 Uid(value=11586):18967:18967 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 18967
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at p006b.p008b.p018i.C0274n0.m1112g(C0274n0.java:304)
+	at p006b.p008b.p018i.C0294x0.m1160h(C0294x0.java:89)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m824C(LayoutInflaterFactory2C0197m.java:1100)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m832K(LayoutInflaterFactory2C0197m.java:1475)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo808l(LayoutInflaterFactory2C0197m.java:2116)
+	at p006b.p008b.p009c.ActivityC0194j.onCreate(ActivityC0194j.java:128)
+	at c.c.a.ActivityC1119w2.onCreate(ActivityC1119w2.java:11)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:17:13.429 Uid(value=11586):19257:19257 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 19257
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at p006b.p008b.p018i.C0274n0.m1112g(C0274n0.java:304)
+	at p006b.p008b.p018i.C0294x0.m1160h(C0294x0.java:89)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m824C(LayoutInflaterFactory2C0197m.java:1100)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m832K(LayoutInflaterFactory2C0197m.java:1475)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo808l(LayoutInflaterFactory2C0197m.java:2116)
+	at p006b.p008b.p009c.ActivityC0194j.onCreate(ActivityC0194j.java:128)
+	at c.c.a.ActivityC1119w2.onCreate(ActivityC1119w2.java:11)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:17:28.395 Uid(value=11586):19310:19310 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 19310
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at p006b.p008b.p018i.C0274n0.m1112g(C0274n0.java:304)
+	at p006b.p008b.p018i.C0294x0.m1160h(C0294x0.java:89)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m824C(LayoutInflaterFactory2C0197m.java:1100)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m832K(LayoutInflaterFactory2C0197m.java:1475)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo808l(LayoutInflaterFactory2C0197m.java:2116)
+	at p006b.p008b.p009c.ActivityC0194j.onCreate(ActivityC0194j.java:128)
+	at c.c.a.ActivityC1119w2.onCreate(ActivityC1119w2.java:11)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:18:00.072 Uid(value=11586):19506:19506 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 19506
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at p006b.p008b.p018i.C0274n0.m1112g(C0274n0.java:304)
+	at p006b.p008b.p018i.C0294x0.m1160h(C0294x0.java:89)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m824C(LayoutInflaterFactory2C0197m.java:1100)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m832K(LayoutInflaterFactory2C0197m.java:1475)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo808l(LayoutInflaterFactory2C0197m.java:2116)
+	at p006b.p008b.p009c.ActivityC0194j.onCreate(ActivityC0194j.java:128)
+	at c.c.a.ActivityC1119w2.onCreate(ActivityC1119w2.java:11)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:18:03.555 Uid(value=11586):19540:19540 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 19540
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at p006b.p008b.p018i.C0274n0.m1112g(C0274n0.java:304)
+	at p006b.p008b.p018i.C0294x0.m1160h(C0294x0.java:89)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m824C(LayoutInflaterFactory2C0197m.java:1100)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m832K(LayoutInflaterFactory2C0197m.java:1475)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo808l(LayoutInflaterFactory2C0197m.java:2116)
+	at p006b.p008b.p009c.ActivityC0194j.onCreate(ActivityC0194j.java:128)
+	at c.c.a.ActivityC1119w2.onCreate(ActivityC1119w2.java:11)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:18:06.974 Uid(value=11586):19574:19574 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 19574
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.UnsupportedOperationException: Method not decompiled: p006b.p008b.p018i.C0274n0.m1112g(android.content.Context, int, boolean):android.graphics.drawable.Drawable
+	at p006b.p008b.p018i.C0274n0.m1112g(C0274n0.java:304)
+	at p006b.p008b.p018i.C0294x0.m1160h(C0294x0.java:89)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m824C(LayoutInflaterFactory2C0197m.java:1100)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m832K(LayoutInflaterFactory2C0197m.java:1475)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo808l(LayoutInflaterFactory2C0197m.java:2116)
+	at p006b.p008b.p009c.ActivityC0194j.onCreate(ActivityC0194j.java:128)
+	at c.c.a.ActivityC1119w2.onCreate(ActivityC1119w2.java:11)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:50:41.037 Uid(value=11586):26043:26043 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 26043
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:50:44.579 Uid(value=11586):26233:26233 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 26233
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:51:33.730 Uid(value=11586):26534:26534 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 26534
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:51:37.018 Uid(value=11586):26573:26573 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 26573
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 02:51:42.592 Uid(value=11586):26631:26631 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 26631
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk"],nativeLibraryDirectories=[/data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/lib/arm64, /data/app/~~Wp03ahb_BOLiYt24QZe2PA==/adb.tool-4vKAl6Q_xcV6nopxChVclA==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 03:05:32.274 Uid(value=11586):29925:29925 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 29925
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 03:05:35.622 Uid(value=11586):30035:30035 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 30035
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 03:05:38.907 Uid(value=11586):30074:30074 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 30074
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 03:05:42.199 Uid(value=11586):30108:30108 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 30108
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 03:05:45.446 Uid(value=11586):30142:30142 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 30142
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 03:06:21.953 Uid(value=11586):30485:30485 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 30485
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 03:06:25.244 Uid(value=11586):30524:30524 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 30524
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.i.c1" on path: DexPathList[[zip file "/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk"],nativeLibraryDirectories=[/data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/lib/arm64, /data/app/~~txnEQ51uGmD21nJGmCQMHA==/adb.tool-VzRsB9SH0QKCbrMbSUJseg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 11:20:52.575 Uid(value=11586):20569:20569 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 20569
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[2026-11-30 11:20:55.843 Uid(value=11586):20674:20674 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 20674
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[2026-11-30 11:20:59.116 Uid(value=11586):20726:20726 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 20726
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[2026-11-30 11:22:29.040 Uid(value=11586):21379:21379 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 21379
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[2026-11-30 11:22:32.305 Uid(value=11586):21418:21418 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 21418
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[2026-11-30 12:28:11.951 Uid(value=11586):3402:3402 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:28:11.964 Uid(value=11586):3402:3402 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:28:11.990 Uid(value=11586):3402:3402 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:28:11.992 Uid(value=11586):3402:3402 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:28:11.995 Uid(value=11586):3402:3402 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:28:11.995 Uid(value=11586):3402:3402 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:28:12.027 Uid(value=11586):3402:3402 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:28:12.028 Uid(value=11586):3402:3402 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:28:12.043 Uid(value=11586):3402:3402 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:28:12.091 Uid(value=11586):3402:3402 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:28:12.091 Uid(value=11586):3402:3402 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:28:12.091 Uid(value=11586):3402:3402 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:28:12.093 Uid(value=11586):3402:3402 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:28:12.093 Uid(value=11586):3402:3402 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:28:12.104 Uid(value=11586):3402:3402 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:28:12.109 Uid(value=11586):3402:3402 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:28:12.118 Uid(value=11586):3402:3430 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:28:12.118 Uid(value=11586):3402:3430 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:28:12.118 Uid(value=11586):3402:3430 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:28:12.118 Uid(value=11586):3402:3430 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:28:12.122 Uid(value=11586):3402:3430 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:28:12.129 Uid(value=11586):3402:3430 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:28:12.164 Uid(value=11586):3402:3402 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:28:12.165 Uid(value=11586):3402:3402 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 3402
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[2026-11-30 12:28:15.169 Uid(value=11586):3402:3402 I/Process]
+Sending signal. PID: 3402 SIG: 9
+
+[2026-11-30 12:28:15.224 Uid(value=11586):3445:3445 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:28:15.239 Uid(value=11586):3445:3445 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:28:15.264 Uid(value=11586):3445:3445 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:28:15.265 Uid(value=11586):3445:3445 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:28:15.268 Uid(value=11586):3445:3445 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:28:15.269 Uid(value=11586):3445:3445 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:28:15.293 Uid(value=11586):3445:3445 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:28:15.294 Uid(value=11586):3445:3445 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:28:15.308 Uid(value=11586):3445:3445 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:28:15.358 Uid(value=11586):3445:3445 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:28:15.358 Uid(value=11586):3445:3445 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:28:15.359 Uid(value=11586):3445:3445 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:28:15.361 Uid(value=11586):3445:3445 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:28:15.361 Uid(value=11586):3445:3445 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:28:15.373 Uid(value=11586):3445:3445 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:28:15.537 Uid(value=11586):3445:3445 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:28:15.553 Uid(value=11586):3445:3499 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:28:15.553 Uid(value=11586):3445:3499 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:28:15.553 Uid(value=11586):3445:3499 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:28:15.553 Uid(value=11586):3445:3499 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:28:15.559 Uid(value=11586):3445:3499 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:28:15.565 Uid(value=11586):3445:3499 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:28:15.604 Uid(value=11586):3445:3445 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:28:15.605 Uid(value=11586):3445:3445 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 3445
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[2026-11-30 12:28:18.612 Uid(value=11586):3445:3445 I/Process]
+Sending signal. PID: 3445 SIG: 9
+
+[2026-11-30 12:28:18.663 Uid(value=11586):3510:3510 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:28:18.677 Uid(value=11586):3510:3510 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:28:18.700 Uid(value=11586):3510:3510 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:28:18.702 Uid(value=11586):3510:3510 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:28:18.710 Uid(value=11586):3510:3510 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:28:18.710 Uid(value=11586):3510:3510 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:28:18.765 Uid(value=11586):3510:3510 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:28:18.766 Uid(value=11586):3510:3510 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:28:18.788 Uid(value=11586):3510:3510 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:28:18.835 Uid(value=11586):3510:3510 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:28:18.836 Uid(value=11586):3510:3510 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:28:18.836 Uid(value=11586):3510:3510 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:28:18.839 Uid(value=11586):3510:3510 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:28:18.839 Uid(value=11586):3510:3510 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:28:18.851 Uid(value=11586):3510:3510 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:28:18.857 Uid(value=11586):3510:3510 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:28:18.871 Uid(value=11586):3510:3533 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:28:18.871 Uid(value=11586):3510:3533 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:28:18.871 Uid(value=11586):3510:3533 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:28:18.871 Uid(value=11586):3510:3533 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:28:18.875 Uid(value=11586):3510:3533 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:28:18.882 Uid(value=11586):3510:3533 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:28:18.916 Uid(value=11586):3510:3510 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:28:18.917 Uid(value=11586):3510:3510 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 3510
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[2026-11-30 12:28:21.922 Uid(value=11586):3510:3510 I/Process]
+Sending signal. PID: 3510 SIG: 9
+
+[2026-11-30 12:45:28.811 Uid(value=11586):5650:5650 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:45:28.824 Uid(value=11586):5650:5650 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:45:28.853 Uid(value=11586):5650:5650 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:45:28.856 Uid(value=11586):5650:5650 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:45:28.860 Uid(value=11586):5650:5650 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:45:28.860 Uid(value=11586):5650:5650 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:45:28.995 Uid(value=11586):5650:5650 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:45:28.995 Uid(value=11586):5650:5650 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:45:29.014 Uid(value=11586):5650:5650 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:45:29.067 Uid(value=11586):5650:5650 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:45:29.067 Uid(value=11586):5650:5650 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:45:29.068 Uid(value=11586):5650:5650 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:45:29.070 Uid(value=11586):5650:5650 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:45:29.070 Uid(value=11586):5650:5650 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:45:29.083 Uid(value=11586):5650:5650 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:45:29.089 Uid(value=11586):5650:5650 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:45:29.097 Uid(value=11586):5650:5677 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:45:29.098 Uid(value=11586):5650:5677 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:45:29.098 Uid(value=11586):5650:5677 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:45:29.098 Uid(value=11586):5650:5677 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:45:29.103 Uid(value=11586):5650:5677 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:45:29.108 Uid(value=11586):5650:5677 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:45:29.156 Uid(value=11586):5650:5650 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:45:29.157 Uid(value=11586):5650:5650 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 5650
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:45:32.163 Uid(value=11586):5650:5650 I/Process]
+Sending signal. PID: 5650 SIG: 9
+
+[2026-11-30 12:45:32.213 Uid(value=11586):5709:5709 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:45:32.226 Uid(value=11586):5709:5709 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:45:32.246 Uid(value=11586):5709:5709 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:45:32.248 Uid(value=11586):5709:5709 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:45:32.251 Uid(value=11586):5709:5709 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:45:32.251 Uid(value=11586):5709:5709 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:45:32.286 Uid(value=11586):5709:5709 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:45:32.287 Uid(value=11586):5709:5709 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:45:32.304 Uid(value=11586):5709:5709 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:45:32.354 Uid(value=11586):5709:5709 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:45:32.354 Uid(value=11586):5709:5709 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:45:32.354 Uid(value=11586):5709:5709 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:45:32.356 Uid(value=11586):5709:5709 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:45:32.356 Uid(value=11586):5709:5709 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:45:32.367 Uid(value=11586):5709:5709 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:45:32.372 Uid(value=11586):5709:5709 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:45:32.380 Uid(value=11586):5709:5732 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:45:32.381 Uid(value=11586):5709:5732 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:45:32.381 Uid(value=11586):5709:5732 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:45:32.381 Uid(value=11586):5709:5732 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:45:32.385 Uid(value=11586):5709:5732 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:45:32.392 Uid(value=11586):5709:5732 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:45:32.423 Uid(value=11586):5709:5709 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:45:32.424 Uid(value=11586):5709:5709 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 5709
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:45:35.429 Uid(value=11586):5709:5709 I/Process]
+Sending signal. PID: 5709 SIG: 9
+
+[2026-11-30 12:45:35.464 Uid(value=11586):5747:5747 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:45:35.474 Uid(value=11586):5747:5747 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:45:35.492 Uid(value=11586):5747:5747 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:45:35.494 Uid(value=11586):5747:5747 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:45:35.496 Uid(value=11586):5747:5747 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:45:35.496 Uid(value=11586):5747:5747 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:45:35.514 Uid(value=11586):5747:5747 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:45:35.515 Uid(value=11586):5747:5747 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:45:35.528 Uid(value=11586):5747:5747 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:45:35.570 Uid(value=11586):5747:5747 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:45:35.570 Uid(value=11586):5747:5747 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:45:35.570 Uid(value=11586):5747:5747 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:45:35.572 Uid(value=11586):5747:5747 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:45:35.572 Uid(value=11586):5747:5747 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:45:35.582 Uid(value=11586):5747:5747 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:45:35.587 Uid(value=11586):5747:5747 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:45:35.595 Uid(value=11586):5747:5768 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:45:35.595 Uid(value=11586):5747:5768 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:45:35.595 Uid(value=11586):5747:5768 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:45:35.595 Uid(value=11586):5747:5768 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:45:35.599 Uid(value=11586):5747:5768 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:45:35.604 Uid(value=11586):5747:5768 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:45:35.636 Uid(value=11586):5747:5747 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:45:35.637 Uid(value=11586):5747:5747 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 5747
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:45:38.642 Uid(value=11586):5747:5747 I/Process]
+Sending signal. PID: 5747 SIG: 9
+
+[2026-11-30 12:45:38.730 Uid(value=11586):5783:5783 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:45:38.741 Uid(value=11586):5783:5783 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:45:38.764 Uid(value=11586):5783:5783 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:45:38.766 Uid(value=11586):5783:5783 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:45:38.769 Uid(value=11586):5783:5783 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:45:38.769 Uid(value=11586):5783:5783 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:45:38.794 Uid(value=11586):5783:5783 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:45:38.795 Uid(value=11586):5783:5783 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:45:38.810 Uid(value=11586):5783:5783 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:45:38.863 Uid(value=11586):5783:5783 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:45:38.863 Uid(value=11586):5783:5783 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:45:38.863 Uid(value=11586):5783:5783 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:45:38.865 Uid(value=11586):5783:5783 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:45:38.865 Uid(value=11586):5783:5783 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:45:38.879 Uid(value=11586):5783:5783 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:45:38.886 Uid(value=11586):5783:5783 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:45:38.895 Uid(value=11586):5783:5808 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:45:38.896 Uid(value=11586):5783:5808 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:45:38.896 Uid(value=11586):5783:5808 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:45:38.896 Uid(value=11586):5783:5808 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:45:38.901 Uid(value=11586):5783:5808 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:45:38.908 Uid(value=11586):5783:5808 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:45:38.989 Uid(value=11586):5783:5783 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:45:38.990 Uid(value=11586):5783:5783 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 5783
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:45:41.996 Uid(value=11586):5783:5783 I/Process]
+Sending signal. PID: 5783 SIG: 9
+
+[2026-11-30 12:46:04.105 Uid(value=11586):5966:5966 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:46:04.115 Uid(value=11586):5966:5966 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:46:04.151 Uid(value=11586):5966:5966 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:46:04.153 Uid(value=11586):5966:5966 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:46:04.157 Uid(value=11586):5966:5966 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:46:04.157 Uid(value=11586):5966:5966 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:46:04.190 Uid(value=11586):5966:5966 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:46:04.191 Uid(value=11586):5966:5966 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:46:04.211 Uid(value=11586):5966:5966 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:46:04.256 Uid(value=11586):5966:5966 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:46:04.257 Uid(value=11586):5966:5966 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:46:04.257 Uid(value=11586):5966:5966 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:46:04.259 Uid(value=11586):5966:5966 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:46:04.259 Uid(value=11586):5966:5966 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:46:04.270 Uid(value=11586):5966:5966 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:46:04.276 Uid(value=11586):5966:5966 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:46:04.284 Uid(value=11586):5966:5988 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:46:04.285 Uid(value=11586):5966:5988 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:46:04.285 Uid(value=11586):5966:5988 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:46:04.285 Uid(value=11586):5966:5988 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:46:04.289 Uid(value=11586):5966:5988 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:46:04.295 Uid(value=11586):5966:5988 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:46:04.332 Uid(value=11586):5966:5966 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:46:04.333 Uid(value=11586):5966:5966 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 5966
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:46:07.338 Uid(value=11586):5966:5966 I/Process]
+Sending signal. PID: 5966 SIG: 9
+
+[2026-11-30 12:46:07.385 Uid(value=11586):5997:5997 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:46:07.398 Uid(value=11586):5997:5997 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:46:07.422 Uid(value=11586):5997:5997 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:46:07.423 Uid(value=11586):5997:5997 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:46:07.426 Uid(value=11586):5997:5997 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:46:07.426 Uid(value=11586):5997:5997 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:46:07.452 Uid(value=11586):5997:5997 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:46:07.452 Uid(value=11586):5997:5997 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:46:07.468 Uid(value=11586):5997:5997 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:46:07.520 Uid(value=11586):5997:5997 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:46:07.521 Uid(value=11586):5997:5997 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:46:07.521 Uid(value=11586):5997:5997 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:46:07.523 Uid(value=11586):5997:5997 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:46:07.523 Uid(value=11586):5997:5997 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:46:07.537 Uid(value=11586):5997:5997 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:46:07.543 Uid(value=11586):5997:5997 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:46:07.553 Uid(value=11586):5997:6018 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:46:07.554 Uid(value=11586):5997:6018 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:46:07.554 Uid(value=11586):5997:6018 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:46:07.554 Uid(value=11586):5997:6018 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:46:07.558 Uid(value=11586):5997:6018 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:46:07.563 Uid(value=11586):5997:6018 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:46:07.596 Uid(value=11586):5997:5997 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:46:07.597 Uid(value=11586):5997:5997 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 5997
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "b.b.c.j" on path: DexPathList[[zip file "/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk"],nativeLibraryDirectories=[/data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/lib/arm64, /data/app/~~L_dkZQq3fhi36jXzvC_5gw==/adb.tool-K00Jv_8U69KQ1CnjTeEY7g==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:218)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:46:10.602 Uid(value=11586):5997:5997 I/Process]
+Sending signal. PID: 5997 SIG: 9
+
+[2026-11-30 12:59:39.302 Uid(value=11586):9672:9672 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:59:39.316 Uid(value=11586):9672:9672 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:59:39.338 Uid(value=11586):9672:9672 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:59:39.344 Uid(value=11586):9672:9672 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:59:39.349 Uid(value=11586):9672:9672 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:59:39.349 Uid(value=11586):9672:9672 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:59:39.388 Uid(value=11586):9672:9672 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:59:39.389 Uid(value=11586):9672:9672 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:59:39.407 Uid(value=11586):9672:9672 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:59:39.468 Uid(value=11586):9672:9672 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:59:39.469 Uid(value=11586):9672:9672 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:59:39.469 Uid(value=11586):9672:9672 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:59:39.472 Uid(value=11586):9672:9672 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:59:39.472 Uid(value=11586):9672:9672 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:39.493 Uid(value=11586):9672:9672 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:39.502 Uid(value=11586):9672:9672 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:59:39.522 Uid(value=11586):9672:9730 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:59:39.527 Uid(value=11586):9672:9730 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:59:39.527 Uid(value=11586):9672:9730 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:59:39.527 Uid(value=11586):9672:9730 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:59:39.535 Uid(value=11586):9672:9730 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:59:39.541 Uid(value=11586):9672:9730 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:59:39.590 Uid(value=11586):9672:9672 I/DecorView]
+[INFO] isPopOver=false, config=true
+
+[2026-11-30 12:59:39.590 Uid(value=11586):9672:9672 I/DecorView]
+updateCaptionType >> DecorView@eebc9d3[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+
+[2026-11-30 12:59:39.590 Uid(value=11586):9672:9672 D/DecorView]
+setCaptionType = 0, this = DecorView@eebc9d3[]
+
+[2026-11-30 12:59:39.600 Uid(value=11586):9672:9672 I/DecorView]
+getCurrentDensityDpi: from real metrics. densityDpi=420 msg=resources_loaded
+
+[2026-11-30 12:59:39.600 Uid(value=11586):9672:9672 I/DecorView]
+setWindowBackground: isPopOver=false color=ff121212 d=android.graphics.drawable.ColorDrawable@780cc09
+
+[2026-11-30 12:59:39.608 Uid(value=11586):9672:9672 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:59:39.609 Uid(value=11586):9672:9672 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 9672
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m831J(LayoutInflaterFactory2C0197m.java:1379)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo816u(LayoutInflaterFactory2C0197m.java:2334)
+	at p006b.p008b.p009c.ActivityC0194j.setContentView(ActivityC0194j.java:282)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:59:42.728 Uid(value=11586):9672:9672 I/Process]
+Sending signal. PID: 9672 SIG: 9
+
+[2026-11-30 12:59:42.798 Uid(value=11586):9924:9924 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:59:42.809 Uid(value=11586):9924:9924 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:59:42.832 Uid(value=11586):9924:9924 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:59:42.833 Uid(value=11586):9924:9924 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:59:42.836 Uid(value=11586):9924:9924 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:59:42.836 Uid(value=11586):9924:9924 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:59:42.858 Uid(value=11586):9924:9924 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:59:42.859 Uid(value=11586):9924:9924 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:59:42.874 Uid(value=11586):9924:9924 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:59:42.926 Uid(value=11586):9924:9924 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:59:42.926 Uid(value=11586):9924:9924 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:59:42.927 Uid(value=11586):9924:9924 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:59:42.929 Uid(value=11586):9924:9924 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:59:42.929 Uid(value=11586):9924:9924 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:42.942 Uid(value=11586):9924:9924 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:42.949 Uid(value=11586):9924:9924 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:59:42.958 Uid(value=11586):9924:9955 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:59:42.959 Uid(value=11586):9924:9955 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:59:42.959 Uid(value=11586):9924:9955 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:59:42.959 Uid(value=11586):9924:9955 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:59:42.963 Uid(value=11586):9924:9955 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:59:42.970 Uid(value=11586):9924:9955 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:59:43.010 Uid(value=11586):9924:9924 I/DecorView]
+[INFO] isPopOver=false, config=true
+
+[2026-11-30 12:59:43.010 Uid(value=11586):9924:9924 I/DecorView]
+updateCaptionType >> DecorView@b50063c[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+
+[2026-11-30 12:59:43.010 Uid(value=11586):9924:9924 D/DecorView]
+setCaptionType = 0, this = DecorView@b50063c[]
+
+[2026-11-30 12:59:43.016 Uid(value=11586):9924:9924 I/DecorView]
+getCurrentDensityDpi: from real metrics. densityDpi=420 msg=resources_loaded
+
+[2026-11-30 12:59:43.016 Uid(value=11586):9924:9924 I/DecorView]
+setWindowBackground: isPopOver=false color=ff121212 d=android.graphics.drawable.ColorDrawable@566bd1a
+
+[2026-11-30 12:59:43.021 Uid(value=11586):9924:9924 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:59:43.022 Uid(value=11586):9924:9924 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 9924
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m831J(LayoutInflaterFactory2C0197m.java:1379)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo816u(LayoutInflaterFactory2C0197m.java:2334)
+	at p006b.p008b.p009c.ActivityC0194j.setContentView(ActivityC0194j.java:282)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:59:46.027 Uid(value=11586):9924:9924 I/Process]
+Sending signal. PID: 9924 SIG: 9
+
+[2026-11-30 12:59:46.088 Uid(value=11586):9973:9973 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:59:46.103 Uid(value=11586):9973:9973 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:59:46.138 Uid(value=11586):9973:9973 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:59:46.140 Uid(value=11586):9973:9973 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:59:46.145 Uid(value=11586):9973:9973 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:59:46.145 Uid(value=11586):9973:9973 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:59:46.179 Uid(value=11586):9973:9973 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:59:46.179 Uid(value=11586):9973:9973 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:59:46.194 Uid(value=11586):9973:9973 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:59:46.243 Uid(value=11586):9973:9973 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:59:46.244 Uid(value=11586):9973:9973 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:59:46.244 Uid(value=11586):9973:9973 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:59:46.247 Uid(value=11586):9973:9973 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:59:46.247 Uid(value=11586):9973:9973 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:46.259 Uid(value=11586):9973:9973 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:46.265 Uid(value=11586):9973:9973 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:59:46.276 Uid(value=11586):9973:10022 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:59:46.276 Uid(value=11586):9973:10022 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:59:46.276 Uid(value=11586):9973:10022 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:59:46.276 Uid(value=11586):9973:10022 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:59:46.280 Uid(value=11586):9973:10022 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:59:46.286 Uid(value=11586):9973:10022 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:59:46.330 Uid(value=11586):9973:9973 I/DecorView]
+[INFO] isPopOver=false, config=true
+
+[2026-11-30 12:59:46.330 Uid(value=11586):9973:9973 I/DecorView]
+updateCaptionType >> DecorView@b50063c[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+
+[2026-11-30 12:59:46.330 Uid(value=11586):9973:9973 D/DecorView]
+setCaptionType = 0, this = DecorView@b50063c[]
+
+[2026-11-30 12:59:46.337 Uid(value=11586):9973:9973 I/DecorView]
+getCurrentDensityDpi: from real metrics. densityDpi=420 msg=resources_loaded
+
+[2026-11-30 12:59:46.337 Uid(value=11586):9973:9973 I/DecorView]
+setWindowBackground: isPopOver=false color=ff121212 d=android.graphics.drawable.ColorDrawable@566bd1a
+
+[2026-11-30 12:59:46.343 Uid(value=11586):9973:9973 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:59:46.344 Uid(value=11586):9973:9973 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 9973
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m831J(LayoutInflaterFactory2C0197m.java:1379)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo816u(LayoutInflaterFactory2C0197m.java:2334)
+	at p006b.p008b.p009c.ActivityC0194j.setContentView(ActivityC0194j.java:282)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:59:49.351 Uid(value=11586):9973:9973 I/Process]
+Sending signal. PID: 9973 SIG: 9
+
+[2026-11-30 12:59:49.435 Uid(value=11586):10038:10038 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:59:49.447 Uid(value=11586):10038:10038 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:59:49.469 Uid(value=11586):10038:10038 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:59:49.471 Uid(value=11586):10038:10038 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:59:49.474 Uid(value=11586):10038:10038 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:59:49.474 Uid(value=11586):10038:10038 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:59:49.502 Uid(value=11586):10038:10038 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:59:49.502 Uid(value=11586):10038:10038 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:59:49.517 Uid(value=11586):10038:10038 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:59:49.568 Uid(value=11586):10038:10038 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:59:49.569 Uid(value=11586):10038:10038 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:59:49.569 Uid(value=11586):10038:10038 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:59:49.571 Uid(value=11586):10038:10038 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:59:49.571 Uid(value=11586):10038:10038 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:49.584 Uid(value=11586):10038:10038 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:49.591 Uid(value=11586):10038:10038 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:59:49.600 Uid(value=11586):10038:10061 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:59:49.600 Uid(value=11586):10038:10061 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:59:49.600 Uid(value=11586):10038:10061 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:59:49.600 Uid(value=11586):10038:10061 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:59:49.610 Uid(value=11586):10038:10061 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:59:49.616 Uid(value=11586):10038:10061 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:59:49.661 Uid(value=11586):10038:10038 I/DecorView]
+[INFO] isPopOver=false, config=true
+
+[2026-11-30 12:59:49.661 Uid(value=11586):10038:10038 I/DecorView]
+updateCaptionType >> DecorView@b50063c[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+
+[2026-11-30 12:59:49.661 Uid(value=11586):10038:10038 D/DecorView]
+setCaptionType = 0, this = DecorView@b50063c[]
+
+[2026-11-30 12:59:49.670 Uid(value=11586):10038:10038 I/DecorView]
+getCurrentDensityDpi: from real metrics. densityDpi=420 msg=resources_loaded
+
+[2026-11-30 12:59:49.670 Uid(value=11586):10038:10038 I/DecorView]
+setWindowBackground: isPopOver=false color=ff121212 d=android.graphics.drawable.ColorDrawable@566bd1a
+
+[2026-11-30 12:59:49.677 Uid(value=11586):10038:10038 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:59:49.678 Uid(value=11586):10038:10038 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 10038
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m831J(LayoutInflaterFactory2C0197m.java:1379)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo816u(LayoutInflaterFactory2C0197m.java:2334)
+	at p006b.p008b.p009c.ActivityC0194j.setContentView(ActivityC0194j.java:282)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:59:52.686 Uid(value=11586):10038:10038 I/Process]
+Sending signal. PID: 10038 SIG: 9
+
+[2026-11-30 12:59:52.734 Uid(value=11586):10078:10078 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 12:59:52.745 Uid(value=11586):10078:10078 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 12:59:52.766 Uid(value=11586):10078:10078 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 12:59:52.768 Uid(value=11586):10078:10078 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 12:59:52.771 Uid(value=11586):10078:10078 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 12:59:52.771 Uid(value=11586):10078:10078 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 12:59:52.790 Uid(value=11586):10078:10078 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 12:59:52.791 Uid(value=11586):10078:10078 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 12:59:52.805 Uid(value=11586):10078:10078 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 12:59:52.848 Uid(value=11586):10078:10078 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 12:59:52.848 Uid(value=11586):10078:10078 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 12:59:52.849 Uid(value=11586):10078:10078 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 12:59:52.850 Uid(value=11586):10078:10078 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 12:59:52.850 Uid(value=11586):10078:10078 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:52.861 Uid(value=11586):10078:10078 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 12:59:52.866 Uid(value=11586):10078:10078 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 12:59:52.874 Uid(value=11586):10078:10099 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 12:59:52.874 Uid(value=11586):10078:10099 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 12:59:52.874 Uid(value=11586):10078:10099 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 12:59:52.874 Uid(value=11586):10078:10099 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 12:59:52.877 Uid(value=11586):10078:10099 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 12:59:52.882 Uid(value=11586):10078:10099 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 12:59:52.922 Uid(value=11586):10078:10078 I/DecorView]
+[INFO] isPopOver=false, config=true
+
+[2026-11-30 12:59:52.922 Uid(value=11586):10078:10078 I/DecorView]
+updateCaptionType >> DecorView@b50063c[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+
+[2026-11-30 12:59:52.922 Uid(value=11586):10078:10078 D/DecorView]
+setCaptionType = 0, this = DecorView@b50063c[]
+
+[2026-11-30 12:59:52.930 Uid(value=11586):10078:10078 I/DecorView]
+getCurrentDensityDpi: from real metrics. densityDpi=420 msg=resources_loaded
+
+[2026-11-30 12:59:52.930 Uid(value=11586):10078:10078 I/DecorView]
+setWindowBackground: isPopOver=false color=ff121212 d=android.graphics.drawable.ColorDrawable@566bd1a
+
+[2026-11-30 12:59:52.935 Uid(value=11586):10078:10078 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 12:59:52.936 Uid(value=11586):10078:10078 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 10078
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m831J(LayoutInflaterFactory2C0197m.java:1379)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo816u(LayoutInflaterFactory2C0197m.java:2334)
+	at p006b.p008b.p009c.ActivityC0194j.setContentView(ActivityC0194j.java:282)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 12:59:55.942 Uid(value=11586):10078:10078 I/Process]
+Sending signal. PID: 10078 SIG: 9
+
+[2026-11-30 13:00:28.605 Uid(value=11586):10387:10387 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 13:00:28.623 Uid(value=11586):10387:10387 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 13:00:28.645 Uid(value=11586):10387:10387 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 13:00:28.648 Uid(value=11586):10387:10387 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 13:00:28.652 Uid(value=11586):10387:10387 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 13:00:28.652 Uid(value=11586):10387:10387 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 13:00:28.689 Uid(value=11586):10387:10387 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 13:00:28.690 Uid(value=11586):10387:10387 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 13:00:28.708 Uid(value=11586):10387:10387 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 13:00:28.759 Uid(value=11586):10387:10387 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 13:00:28.759 Uid(value=11586):10387:10387 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 13:00:28.760 Uid(value=11586):10387:10387 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 13:00:28.762 Uid(value=11586):10387:10387 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 13:00:28.762 Uid(value=11586):10387:10387 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 13:00:28.776 Uid(value=11586):10387:10387 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 13:00:28.781 Uid(value=11586):10387:10387 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 13:00:28.790 Uid(value=11586):10387:10417 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 13:00:28.790 Uid(value=11586):10387:10417 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 13:00:28.791 Uid(value=11586):10387:10417 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 13:00:28.791 Uid(value=11586):10387:10417 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 13:00:28.795 Uid(value=11586):10387:10417 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 13:00:28.802 Uid(value=11586):10387:10417 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 13:00:28.844 Uid(value=11586):10387:10387 I/DecorView]
+[INFO] isPopOver=false, config=true
+
+[2026-11-30 13:00:28.845 Uid(value=11586):10387:10387 I/DecorView]
+updateCaptionType >> DecorView@b50063c[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+
+[2026-11-30 13:00:28.845 Uid(value=11586):10387:10387 D/DecorView]
+setCaptionType = 0, this = DecorView@b50063c[]
+
+[2026-11-30 13:00:28.852 Uid(value=11586):10387:10387 I/DecorView]
+getCurrentDensityDpi: from real metrics. densityDpi=420 msg=resources_loaded
+
+[2026-11-30 13:00:28.852 Uid(value=11586):10387:10387 I/DecorView]
+setWindowBackground: isPopOver=false color=ff121212 d=android.graphics.drawable.ColorDrawable@566bd1a
+
+[2026-11-30 13:00:28.857 Uid(value=11586):10387:10387 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 13:00:28.858 Uid(value=11586):10387:10387 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 10387
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m831J(LayoutInflaterFactory2C0197m.java:1379)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo816u(LayoutInflaterFactory2C0197m.java:2334)
+	at p006b.p008b.p009c.ActivityC0194j.setContentView(ActivityC0194j.java:282)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 13:00:31.863 Uid(value=11586):10387:10387 I/Process]
+Sending signal. PID: 10387 SIG: 9
+
+[2026-11-30 13:00:31.940 Uid(value=11586):10437:10437 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 13:00:31.951 Uid(value=11586):10437:10437 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 13:00:31.973 Uid(value=11586):10437:10437 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 13:00:31.975 Uid(value=11586):10437:10437 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 13:00:31.978 Uid(value=11586):10437:10437 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 13:00:31.978 Uid(value=11586):10437:10437 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 13:00:32.021 Uid(value=11586):10437:10437 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 13:00:32.022 Uid(value=11586):10437:10437 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 13:00:32.049 Uid(value=11586):10437:10437 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 13:00:32.121 Uid(value=11586):10437:10437 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 13:00:32.121 Uid(value=11586):10437:10437 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 13:00:32.122 Uid(value=11586):10437:10437 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 13:00:32.131 Uid(value=11586):10437:10437 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 13:00:32.132 Uid(value=11586):10437:10437 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 13:00:32.170 Uid(value=11586):10437:10437 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 13:00:32.234 Uid(value=11586):10437:10437 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 13:00:32.294 Uid(value=11586):10437:10472 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 13:00:32.295 Uid(value=11586):10437:10472 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 13:00:32.295 Uid(value=11586):10437:10472 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 13:00:32.295 Uid(value=11586):10437:10472 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 13:00:32.308 Uid(value=11586):10437:10472 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 13:00:32.333 Uid(value=11586):10437:10472 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 13:00:32.555 Uid(value=11586):10437:10437 I/DecorView]
+[INFO] isPopOver=false, config=true
+
+[2026-11-30 13:00:32.556 Uid(value=11586):10437:10437 I/DecorView]
+updateCaptionType >> DecorView@eebc9d3[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+
+[2026-11-30 13:00:32.556 Uid(value=11586):10437:10437 D/DecorView]
+setCaptionType = 0, this = DecorView@eebc9d3[]
+
+[2026-11-30 13:00:32.585 Uid(value=11586):10437:10437 I/DecorView]
+getCurrentDensityDpi: from real metrics. densityDpi=420 msg=resources_loaded
+
+[2026-11-30 13:00:32.586 Uid(value=11586):10437:10437 I/DecorView]
+setWindowBackground: isPopOver=false color=ff121212 d=android.graphics.drawable.ColorDrawable@780cc09
+
+[2026-11-30 13:00:32.609 Uid(value=11586):10437:10437 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 13:00:32.613 Uid(value=11586):10437:10437 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 10437
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.IllegalArgumentException: AppCompat does not support the current theme features: { windowActionBar: false, windowActionBarOverlay: false, android:windowIsFloating: false, windowActionModeOverlay: false, windowNoTitle: true }
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.m831J(LayoutInflaterFactory2C0197m.java:1379)
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo816u(LayoutInflaterFactory2C0197m.java:2334)
+	at p006b.p008b.p009c.ActivityC0194j.setContentView(ActivityC0194j.java:282)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 13:00:35.630 Uid(value=11586):10437:10437 I/Process]
+Sending signal. PID: 10437 SIG: 9
+
