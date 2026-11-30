@@ -80,7 +80,7 @@ jobs:
           mkdir -p emulator-diagnostics
           command -v avdmanager
           echo no | avdmanager create avd --force -n adbtool-test --package "system-images;android-30;google_apis;x86_64" --device "pixel_2"
-          printf '\nhw.cpu.ncore=2\nhw.ramSize=2048\nhw.gpu.enabled=yes\n' >> "$HOME/.android/avd/adbtool-test.avd/config.ini"
+          # Keep AVD manager defaults; do not assume config.ini exists at a fixed path.
           adb start-server
           emulator -avd adbtool-test -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -accel off > emulator-diagnostics/emulator.log 2>&1 &
           echo $! > emulator-diagnostics/emulator.pid
