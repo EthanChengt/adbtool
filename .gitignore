@@ -1,0 +1,20 @@
+# Gradle / Android build outputs
+.gradle/
+**/build/
+local.properties
+*.class
+*.dex
+*.apk.tmp
+*.aab.tmp
+
+# IDE metadata
+.idea/
+*.iml
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+.DS_Store
+Thumbs.db
