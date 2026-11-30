@@ -14,7 +14,7 @@ jobs:
   emulator-smoke:
     name: Install and launch APK on ARM64 Android emulator
     if: github.event.workflow_run.conclusion == 'success'
-    runs-on: macos-15
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 45
     env:
       ANDROID_I_WANT_MY_TCG: "yes"
@@ -24,8 +24,11 @@ jobs:
         run: |
           set -euo pipefail
           echo "Host architecture: $(uname -m)"
-          if [ "$(uname -m)" != "arm64" ]; then
-            echo "::error::This smoke test requires an Apple Silicon ARM64 runner."
+          uname -a
+          if [ ! -e /dev/kvm ]; then echo "::error::Linux ARM64 runner does not expose /dev/kvm."; exit 1; fi
+          ls -l /dev/kvm
+          if [ "$(uname -m)" != "aarch64" ]; then
+            echo "::error::This smoke test requires a native Linux ARM64 runner."
             exit 1
           fi
 
@@ -61,14 +64,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          SDK_ROOT="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+          SDK_ROOT="${ANDROID_HOME:-$HOME/Android/Sdk}"
           SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKMANAGER" ]; then
             SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager 2>/dev/null | head -n 1 || true)"
           fi
           if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
             echo "::error::Android sdkmanager not found at $SDK_ROOT"
-            find "$HOME/Library/Android" -maxdepth 5 -type f -name sdkmanager -print || true
+            find "$HOME/Android" -maxdepth 6 -type f -name sdkmanager -print || true
             exit 1
           fi
           echo "sdk_root=$SDK_ROOT" >> "$GITHUB_ENV"
@@ -107,7 +110,7 @@ jobs:
           fi
 
           adb start-server
-          emulator -avd adbtool-arm64 -port 5554 -accel off -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 3072 -cores 2 > emulator-diagnostics/emulator.log 2>&1 &
+          emulator -avd adbtool-arm64 -port 5554 -accel on -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 3072 -cores 2 > emulator-diagnostics/emulator.log 2>&1 &
           EMULATOR_PID=$!
           echo "$EMULATOR_PID" > emulator-diagnostics/emulator.pid
 
