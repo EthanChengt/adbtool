@@ -15,10 +15,10 @@ jobs:
     name: Install and launch APK on x86_64 emulator
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     env:
-      # GitHub-hosted Linux VMs may not expose KVM. Android Emulator otherwise
-      # exits immediately when -accel off is selected; allow its TCG fallback.
+      # GitHub-hosted Linux VMs may not expose KVM. Force the emulator's
+      # software TCG backend instead of relying on nested hardware acceleration.
       ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Download APK from successful build
@@ -43,38 +43,75 @@ jobs:
           echo "path=$APK" >> "$GITHUB_OUTPUT"
           echo "Testing APK: $APK"
 
-      - name: Prepare diagnostics
-        run: mkdir -p emulator-diagnostics
+      - name: Prepare Android SDK and diagnostics
+        uses: android-actions/setup-android@v3
 
-      - name: Boot x86_64 Android emulator and smoke test
-        id: emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 30
-          arch: x86_64
-          profile: pixel_2
-          target: google_apis
-          emulator-boot-timeout: 1200
-          disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
-          script: |
-            set -euo pipefail
-            mkdir -p emulator-diagnostics
-            adb wait-for-device
-            adb shell getprop ro.product.cpu.abi | tee emulator-diagnostics/abi.txt
-            adb install -r "${{ steps.apk.outputs.path }}"
-            adb shell am force-stop adb.tool
-            adb shell am start -W -n adb.tool/com.didjdk.adbhelper.ConnectActivity 2>&1 | tee emulator-diagnostics/activity-start.txt
-            sleep 20
-            adb shell pidof adb.tool > emulator-diagnostics/process-pid.txt || true
-            adb logcat -d -v threadtime > emulator-diagnostics/logcat.txt
-            adb shell dumpsys activity activities > emulator-diagnostics/activities.txt
-            if ! grep -q '[0-9]' emulator-diagnostics/process-pid.txt; then
-              echo "Launcher process is not alive after 20 seconds." | tee emulator-diagnostics/result.txt
-              grep -n -E 'FATAL EXCEPTION|AndroidRuntime|UnsatisfiedLinkError|NoSuchMethodError|NoSuchFieldError|ClassNotFoundException' emulator-diagnostics/logcat.txt > emulator-diagnostics/crash-summary.txt || true
-              exit 1
+      - name: Create x86_64 Android 11 emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-diagnostics
+          sdkmanager --install "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;google_apis;x86_64"
+          echo no | avdmanager create avd --force -n adbtool-test --package "system-images;android-30;google_apis;x86_64" --device "pixel_2"
+          printf '\nhw.cpu.ncore=2\nhw.ramSize=2048\nhw.gpu.enabled=yes\n' >> "$HOME/.android/avd/adbtool-test.avd/config.ini"
+          adb start-server
+          emulator -avd adbtool-test -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -accel off > emulator-diagnostics/emulator.log 2>&1 &
+          echo $! > emulator-diagnostics/emulator.pid
+          adb -s emulator-5554 wait-for-device
+          echo "Waiting for Android boot completion (up to 20 minutes)..."
+          deadline=$((SECONDS + 1200))
+          booted=""
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            state="$(adb -s emulator-5554 get-state 2>/dev/null || true)"
+            if [ "$state" = "device" ]; then
+              booted="$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+              if [ "$booted" = "1" ]; then
+                break
+              fi
             fi
-            echo "PASS: adb.tool stayed alive for 20 seconds after launcher start." | tee emulator-diagnostics/result.txt
+            sleep 5
+          done
+          if [ "$booted" != "1" ]; then
+            echo "::error::Android emulator did not finish booting within 20 minutes."
+            tail -n 250 emulator-diagnostics/emulator.log || true
+            exit 1
+          fi
+          adb -s emulator-5554 shell input keyevent 82 || true
+          adb -s emulator-5554 shell settings put global window_animation_scale 0 || true
+          adb -s emulator-5554 shell settings put global transition_animation_scale 0 || true
+          adb -s emulator-5554 shell settings put global animator_duration_scale 0 || true
+          adb -s emulator-5554 getprop ro.product.cpu.abi | tee emulator-diagnostics/abi.txt
+          echo "Emulator boot completed."
+
+      - name: Install, launch, and collect app diagnostics
+        id: smoke
+        shell: bash
+        env:
+          APK_PATH: ${{ steps.apk.outputs.path }}
+        run: |
+          set -uo pipefail
+          mkdir -p emulator-diagnostics
+          result=1
+          collect_diagnostics() {
+            adb -s emulator-5554 logcat -d -v threadtime > emulator-diagnostics/logcat.txt 2>&1 || true
+            adb -s emulator-5554 shell dumpsys activity activities > emulator-diagnostics/activities.txt 2>&1 || true
+            adb -s emulator-5554 shell pidof adb.tool > emulator-diagnostics/process-pid.txt 2>&1 || true
+            grep -n -E 'FATAL EXCEPTION|AndroidRuntime|UnsatisfiedLinkError|NoSuchMethodError|NoSuchFieldError|ClassNotFoundException|Fatal signal' emulator-diagnostics/logcat.txt > emulator-diagnostics/crash-summary.txt || true
+          }
+          trap collect_diagnostics EXIT
+
+          adb -s emulator-5554 install -r "$APK_PATH" || exit 1
+          adb -s emulator-5554 shell am force-stop adb.tool || true
+          adb -s emulator-5554 shell am start -W -n adb.tool/com.didjdk.adbhelper.ConnectActivity 2>&1 | tee emulator-diagnostics/activity-start.txt || exit 1
+          sleep 20
+          collect_diagnostics
+          if ! grep -q '[0-9]' emulator-diagnostics/process-pid.txt; then
+            echo "FAIL: adb.tool process did not remain alive for 20 seconds." | tee emulator-diagnostics/result.txt
+            exit 1
+          fi
+          result=0
+          echo "PASS: adb.tool stayed alive for 20 seconds after launcher start." | tee emulator-diagnostics/result.txt
+          exit "$result"
 
       - name: Upload emulator diagnostics
         if: always()
