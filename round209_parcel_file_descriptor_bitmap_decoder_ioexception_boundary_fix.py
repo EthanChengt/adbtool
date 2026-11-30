@@ -37,3 +37,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+# Re-run canonical patched build after repository maintenance (2026-11-30)
