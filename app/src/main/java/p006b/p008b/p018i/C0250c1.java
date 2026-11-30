@@ -11,7 +11,7 @@ import java.lang.ref.WeakReference;
 public class C0250c1 extends Resources {
 
     /* JADX INFO: renamed from: b */
-    public static boolean f1810b;
+    public static boolean b;
 
     /* JADX INFO: renamed from: a */
     public final WeakReference<Context> f1811a;
@@ -23,7 +23,7 @@ public class C0250c1 extends Resources {
 
     /* JADX INFO: renamed from: a */
     public static boolean m1023a() {
-        return f1810b && Build.VERSION.SDK_INT <= 20;
+        return b && Build.VERSION.SDK_INT <= 20;
     }
 
     /* JADX INFO: renamed from: b */
