@@ -77,18 +77,45 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p emulator-diagnostics
+          mkdir -p emulator-diagnostics "$HOME/.android/avd"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_SDK_HOME="$HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_USER_HOME=$ANDROID_USER_HOME" >> "$GITHUB_ENV"
           command -v avdmanager
-          echo no | avdmanager create avd --force -n adbtool-test --package "system-images;android-30;google_apis;x86_64" --device "pixel_2"
-          # Keep AVD manager defaults; do not assume config.ini exists at a fixed path.
+          command -v emulator
+          command -v adb
+
+          # Pin the AVD path explicitly; do not depend on SDK/user-home defaults.
+          AVD_PATH="$ANDROID_AVD_HOME/adbtool-test.avd"
+          printf 'no\n' | avdmanager create avd --force \
+            --name adbtool-test \
+            --package "system-images;android-30;google_apis;x86_64" \
+            --device "pixel_2" \
+            --path "$AVD_PATH" 2>&1 | tee emulator-diagnostics/avd-create.log
+
+          if [ ! -f "$ANDROID_AVD_HOME/adbtool-test.ini" ] || [ ! -f "$AVD_PATH/config.ini" ]; then
+            echo "::error::AVD manager did not create the expected AVD files."
+            find "$HOME/.android" -maxdepth 5 -type f -print || true
+            avdmanager list avd || true
+            exit 1
+          fi
+
           adb start-server
           emulator -avd adbtool-test -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -accel off > emulator-diagnostics/emulator.log 2>&1 &
-          echo $! > emulator-diagnostics/emulator.pid
-          adb -s emulator-5554 wait-for-device
-          echo "Waiting for Android boot completion (up to 20 minutes)..."
+          EMULATOR_PID=$!
+          echo "$EMULATOR_PID" > emulator-diagnostics/emulator.pid
+
+          echo "Waiting for emulator connection and Android boot completion (up to 20 minutes)..."
           deadline=$((SECONDS + 1200))
           booted=""
           while [ "$SECONDS" -lt "$deadline" ]; do
+            if ! kill -0 "$EMULATOR_PID" 2>/dev/null; then
+              echo "::error::Emulator process exited before boot completed."
+              cat emulator-diagnostics/emulator.log || true
+              exit 1
+            fi
             state="$(adb -s emulator-5554 get-state 2>/dev/null || true)"
             if [ "$state" = "device" ]; then
               booted="$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
@@ -101,6 +128,7 @@ jobs:
           if [ "$booted" != "1" ]; then
             echo "::error::Android emulator did not finish booting within 20 minutes."
             tail -n 250 emulator-diagnostics/emulator.log || true
+            adb devices -l || true
             exit 1
           fi
           adb -s emulator-5554 shell input keyevent 82 || true
@@ -109,7 +137,6 @@ jobs:
           adb -s emulator-5554 shell settings put global animator_duration_scale 0 || true
           adb -s emulator-5554 getprop ro.product.cpu.abi | tee emulator-diagnostics/abi.txt
           echo "Emulator boot completed."
-
       - name: Install, launch, and collect app diagnostics
         id: smoke
         shell: bash
