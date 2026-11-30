@@ -61,8 +61,6 @@ jobs:
           echo "sdk_root=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
           echo "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
-          # avdmanager is shipped in the command-line tools package, not
-          # platform-tools. Add its bin directory for the following step.
           SDK_TOOLS_BIN="$(dirname "$SDKMANAGER")"
           echo "$SDK_TOOLS_BIN" >> "$GITHUB_PATH"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
@@ -87,7 +85,6 @@ jobs:
           command -v emulator
           command -v adb
 
-          # Pin the AVD path explicitly; do not depend on SDK/user-home defaults.
           AVD_PATH="$ANDROID_AVD_HOME/adbtool-test.avd"
           printf 'no\n' | avdmanager create avd --force \
             --name adbtool-test \
@@ -135,8 +132,9 @@ jobs:
           adb -s emulator-5554 shell settings put global window_animation_scale 0 || true
           adb -s emulator-5554 shell settings put global transition_animation_scale 0 || true
           adb -s emulator-5554 shell settings put global animator_duration_scale 0 || true
-          adb -s emulator-5554 getprop ro.product.cpu.abi | tee emulator-diagnostics/abi.txt
+          adb -s emulator-5554 shell getprop ro.product.cpu.abi | tee emulator-diagnostics/abi.txt
           echo "Emulator boot completed."
+
       - name: Install, launch, and collect app diagnostics
         id: smoke
         shell: bash
