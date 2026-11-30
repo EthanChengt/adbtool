@@ -796,7 +796,9 @@ public class ConstraintLayout extends ViewGroup {
                         }
                         break;
                 }
-                Log.e("ConstraintLayout", str);
+                if (str != null) {
+                    Log.e("ConstraintLayout", str);
+                }
             }
             typedArrayObtainStyledAttributes.recycle();
             m141a();
