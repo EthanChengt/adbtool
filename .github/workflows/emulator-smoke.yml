@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   emulator-smoke:
-    name: Install and launch APK on x86_64 emulator
+    name: Install and launch APK on lightweight AOSP x86_64 emulator
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -64,7 +64,7 @@ jobs:
           SDK_TOOLS_BIN="$(dirname "$SDKMANAGER")"
           echo "$SDK_TOOLS_BIN" >> "$GITHUB_PATH"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" --install "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;google_apis;x86_64"
+          "$SDKMANAGER" --install "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;default;x86_64"
           if [ ! -x "$SDK_TOOLS_BIN/avdmanager" ]; then
             echo "::error::avdmanager is missing from $SDK_TOOLS_BIN after SDK setup."
             find "$SDK_ROOT/cmdline-tools" -maxdepth 4 -type f -name avdmanager -print || true
@@ -88,7 +88,7 @@ jobs:
           AVD_PATH="$ANDROID_AVD_HOME/adbtool-test.avd"
           printf 'no\n' | avdmanager create avd --force \
             --name adbtool-test \
-            --package "system-images;android-30;google_apis;x86_64" \
+            --package "system-images;android-30;default;x86_64" \
             --device "pixel_2" \
             --path "$AVD_PATH" 2>&1 | tee emulator-diagnostics/avd-create.log
 
@@ -100,7 +100,7 @@ jobs:
           fi
 
           adb start-server
-          emulator -avd adbtool-test -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -accel off > emulator-diagnostics/emulator.log 2>&1 &
+          emulator -avd adbtool-test -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 3072 -cores 2 -accel off > emulator-diagnostics/emulator.log 2>&1 &
           EMULATOR_PID=$!
           echo "$EMULATOR_PID" > emulator-diagnostics/emulator.pid
 
