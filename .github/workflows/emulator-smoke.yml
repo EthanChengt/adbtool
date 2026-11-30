@@ -43,15 +43,32 @@ jobs:
           echo "path=$APK" >> "$GITHUB_OUTPUT"
           echo "Testing APK: $APK"
 
-      - name: Prepare Android SDK and diagnostics
-        uses: android-actions/setup-android@v3
+      - name: Install required Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-diagnostics
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager || true)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "::error::sdkmanager was not found in the preinstalled Android SDK."
+            exit 1
+          fi
+          echo "Using SDK manager: $SDKMANAGER"
+          echo "sdk_root=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" --install "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;google_apis;x86_64"
 
       - name: Create x86_64 Android 11 emulator
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p emulator-diagnostics
-          sdkmanager --install "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;google_apis;x86_64"
           echo no | avdmanager create avd --force -n adbtool-test --package "system-images;android-30;google_apis;x86_64" --device "pixel_2"
           printf '\nhw.cpu.ncore=2\nhw.ramSize=2048\nhw.gpu.enabled=yes\n' >> "$HOME/.android/avd/adbtool-test.avd/config.ini"
           adb start-server
