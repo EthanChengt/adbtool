@@ -16,6 +16,8 @@ on:
       - "**/*.bz2"
       - "**/*.yml"
       - "**/*.py"
+      - "**/*.txt"
+      - "**/*.log"
   pull_request:
     paths-ignore:
       - "**/*.md"
