@@ -1,4 +1,4 @@
-name: Android ARM64 Emulator Smoke Test
+name: Android ARM64 Guest Emulator Smoke Test
 
 on:
   workflow_run:
@@ -14,7 +14,7 @@ jobs:
   emulator-smoke:
     name: Install and launch APK on ARM64 Android emulator
     if: github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       ANDROID_I_WANT_MY_TCG: "yes"
@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "Host architecture: $(uname -m)"
+          echo "Emulator host architecture: $(uname -m)"
           uname -a
           if [ "$(uname -m)" != "aarch64" ]; then
             echo "::error::This smoke test requires a native Linux ARM64 runner."
