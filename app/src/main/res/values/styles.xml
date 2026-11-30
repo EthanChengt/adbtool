@@ -28,8 +28,11 @@
         <item name="e7">#ffad1457</item>
     </style>
     <style name="i" parent="@style/h">
-        <item name="sm">false</item>
-        <item name="sv">true</item>
+        <!-- Keep AppCompat window features internally consistent: action bar enabled,
+             no-title disabled. The previous false/true combination crashes during
+             ConnectActivity setContentView on AppCompat's sub-decor initialization. -->
+        <item name="sm">true</item>
+        <item name="sv">false</item>
     </style>
     <style name="j" parent="@style/i">
     </style>
