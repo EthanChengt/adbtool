@@ -1,4 +1,4 @@
-name: Android Emulator Smoke Test
+name: Android ARM64 Emulator Smoke Test
 
 on:
   workflow_run:
@@ -12,15 +12,21 @@ permissions:
 
 jobs:
   emulator-smoke:
-    name: Install and launch APK on lightweight AOSP x86_64 emulator
+    name: Install and launch APK on ARM64 Android emulator
     if: github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      # GitHub-hosted Linux VMs may not expose KVM. Force the emulator's
-      # software TCG backend instead of relying on nested hardware acceleration.
-      ANDROID_I_WANT_MY_TCG: "yes"
+    runs-on: macos-15
+    timeout-minutes: 45
     steps:
+      - name: Verify ARM64 host
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Host architecture: $(uname -m)"
+          if [ "$(uname -m)" != "arm64" ]; then
+            echo "::error::This smoke test requires an Apple Silicon ARM64 runner."
+            exit 1
+          fi
+
       - name: Download APK from successful build
         uses: actions/download-artifact@v4
         with:
@@ -30,11 +36,12 @@ jobs:
           repository: ${{ github.repository }}
           run-id: ${{ github.event.workflow_run.id }}
 
-      - name: Locate APK
+      - name: Locate APK and inspect native ABIs
         id: apk
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p emulator-diagnostics
           APK="$(find artifacts/apk -type f -name '*.apk' | head -n 1 || true)"
           if [ -z "$APK" ]; then
             echo "::error::No debug APK artifact was found."
@@ -42,108 +49,104 @@ jobs:
           fi
           echo "path=$APK" >> "$GITHUB_OUTPUT"
           echo "Testing APK: $APK"
+          unzip -l "$APK" | grep -E 'lib/[^/]+/[^/]+\.so$' | tee emulator-diagnostics/apk-native-libraries.txt || true
+          if ! grep -q 'lib/arm64-v8a/' emulator-diagnostics/apk-native-libraries.txt; then
+            echo "::error::APK does not contain arm64-v8a native libraries."
+            exit 1
+          fi
 
-      - name: Install required Android SDK packages
+      - name: Install Android SDK packages
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p emulator-diagnostics
-          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDK_ROOT="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
           SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER="$(command -v sdkmanager || true)"
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager 2>/dev/null | head -n 1 || true)"
           fi
           if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
-            echo "::error::sdkmanager was not found in the preinstalled Android SDK."
+            echo "::error::Android sdkmanager not found at $SDK_ROOT"
+            find "$HOME/Library/Android" -maxdepth 5 -type f -name sdkmanager -print || true
             exit 1
           fi
-          echo "Using SDK manager: $SDKMANAGER"
           echo "sdk_root=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
           echo "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
-          SDK_TOOLS_BIN="$(dirname "$SDKMANAGER")"
-          echo "$SDK_TOOLS_BIN" >> "$GITHUB_PATH"
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" --install "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;default;x86_64"
-          if [ ! -x "$SDK_TOOLS_BIN/avdmanager" ]; then
-            echo "::error::avdmanager is missing from $SDK_TOOLS_BIN after SDK setup."
-            find "$SDK_ROOT/cmdline-tools" -maxdepth 4 -type f -name avdmanager -print || true
-            exit 1
-          fi
+          "$SDKMANAGER" --install "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;google_apis;arm64-v8a"
+          test -x "$(dirname "$SDKMANAGER")/avdmanager"
 
-      - name: Create x86_64 Android 11 emulator
+      - name: Create and boot ARM64 Android 11 emulator
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p emulator-diagnostics "$HOME/.android/avd"
           export ANDROID_AVD_HOME="$HOME/.android/avd"
           export ANDROID_USER_HOME="$HOME/.android"
-          export ANDROID_SDK_HOME="$HOME"
           echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_USER_HOME=$ANDROID_USER_HOME" >> "$GITHUB_ENV"
           command -v avdmanager
           command -v emulator
           command -v adb
 
-          AVD_PATH="$ANDROID_AVD_HOME/adbtool-test.avd"
+          AVD_PATH="$ANDROID_AVD_HOME/adbtool-arm64.avd"
           printf 'no\n' | avdmanager create avd --force \
-            --name adbtool-test \
-            --package "system-images;android-30;default;x86_64" \
+            --name adbtool-arm64 \
+            --package "system-images;android-30;google_apis;arm64-v8a" \
             --device "pixel_2" \
             --path "$AVD_PATH" 2>&1 | tee emulator-diagnostics/avd-create.log
-
-          if [ ! -f "$ANDROID_AVD_HOME/adbtool-test.ini" ] || [ ! -f "$AVD_PATH/config.ini" ]; then
-            echo "::error::AVD manager did not create the expected AVD files."
-            find "$HOME/.android" -maxdepth 5 -type f -print || true
+          if [ ! -f "$ANDROID_AVD_HOME/adbtool-arm64.ini" ] || [ ! -f "$AVD_PATH/config.ini" ]; then
+            echo "::error::ARM64 AVD creation failed."
             avdmanager list avd || true
+            find "$HOME/.android" -maxdepth 5 -type f -print || true
             exit 1
           fi
 
           adb start-server
-          emulator -avd adbtool-test -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 3072 -cores 2 -accel off > emulator-diagnostics/emulator.log 2>&1 &
+          emulator -avd adbtool-arm64 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu software -memory 3072 -cores 2 > emulator-diagnostics/emulator.log 2>&1 &
           EMULATOR_PID=$!
           echo "$EMULATOR_PID" > emulator-diagnostics/emulator.pid
 
-          echo "Waiting for emulator connection and Android boot completion (up to 20 minutes)..."
+          echo "Waiting for ARM64 Android boot completion (up to 20 minutes)..."
           deadline=$((SECONDS + 1200))
           booted=""
           while [ "$SECONDS" -lt "$deadline" ]; do
             if ! kill -0 "$EMULATOR_PID" 2>/dev/null; then
-              echo "::error::Emulator process exited before boot completed."
+              echo "::error::ARM64 emulator exited before boot completed."
               cat emulator-diagnostics/emulator.log || true
               exit 1
             fi
             state="$(adb -s emulator-5554 get-state 2>/dev/null || true)"
             if [ "$state" = "device" ]; then
               booted="$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
-              if [ "$booted" = "1" ]; then
-                break
-              fi
+              if [ "$booted" = "1" ]; then break; fi
             fi
             sleep 5
           done
           if [ "$booted" != "1" ]; then
-            echo "::error::Android emulator did not finish booting within 20 minutes."
+            echo "::error::ARM64 Android emulator did not finish booting."
             tail -n 250 emulator-diagnostics/emulator.log || true
             adb devices -l || true
             exit 1
           fi
-          adb -s emulator-5554 shell input keyevent 82 || true
+          adb -s emulator-5554 shell getprop ro.product.cpu.abi | tee emulator-diagnostics/emulator-abi.txt
+          if ! adb -s emulator-5554 shell getprop ro.product.cpu.abi | grep -q 'arm64-v8a'; then
+            echo "::error::The emulator system image is not arm64-v8a."
+            exit 1
+          fi
           adb -s emulator-5554 shell settings put global window_animation_scale 0 || true
           adb -s emulator-5554 shell settings put global transition_animation_scale 0 || true
           adb -s emulator-5554 shell settings put global animator_duration_scale 0 || true
-          adb -s emulator-5554 shell getprop ro.product.cpu.abi | tee emulator-diagnostics/abi.txt
-          echo "Emulator boot completed."
+          echo "ARM64 emulator boot completed."
 
       - name: Install, launch, and collect app diagnostics
-        id: smoke
         shell: bash
         env:
           APK_PATH: ${{ steps.apk.outputs.path }}
         run: |
           set -uo pipefail
           mkdir -p emulator-diagnostics
-          result=1
           collect_diagnostics() {
             adb -s emulator-5554 logcat -d -v threadtime > emulator-diagnostics/logcat.txt 2>&1 || true
             adb -s emulator-5554 shell dumpsys activity activities > emulator-diagnostics/activities.txt 2>&1 || true
@@ -152,44 +155,44 @@ jobs:
           }
           trap collect_diagnostics EXIT
 
-          echo "Waiting for Android package manager and activity manager services (up to 10 minutes)..."
-          service_deadline=$((SECONDS + 600))
-          package_ready=""
-          while [ "$SECONDS" -lt "$service_deadline" ]; do
-            package_output="$(adb -s emulator-5554 shell cmd package list packages 2>&1 || true)"
-            activity_output="$(adb -s emulator-5554 shell cmd activity get-config 2>&1 || true)"
-            if [[ "$package_output" == *"package:"* ]] && [[ "$activity_output" != *"Can't find service"* ]] && [[ "$activity_output" != *"Failure calling service"* ]]; then
-              package_ready=1
-              break
-            fi
-            echo "Android framework services are still initializing..."
+          deadline=$((SECONDS + 600))
+          ready=""
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            packages="$(adb -s emulator-5554 shell cmd package list packages 2>&1 || true)"
+            if [[ "$packages" == *"package:"* ]]; then ready=1; break; fi
+            echo "Waiting for Android package manager..."
             sleep 10
           done
-          if [ "$package_ready" != "1" ]; then
-            echo "::error::Package/activity services did not become ready after Android boot."
+          if [ "$ready" != "1" ]; then
+            echo "::error::Android package manager did not become ready."
             adb -s emulator-5554 logcat -d -v threadtime > emulator-diagnostics/preinstall-logcat.txt 2>&1 || true
-            adb -s emulator-5554 shell getprop > emulator-diagnostics/preinstall-getprop.txt 2>&1 || true
             exit 1
           fi
-          echo "Android package and activity services are ready."
-          adb -s emulator-5554 install -r "$APK_PATH" || exit 1
+
+          adb -s emulator-5554 install -r "$APK_PATH" 2>&1 | tee emulator-diagnostics/install.txt
+          if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+            echo "::error::APK installation failed on ARM64 emulator."
+            exit 1
+          fi
           adb -s emulator-5554 shell am force-stop adb.tool || true
-          adb -s emulator-5554 shell am start -W -n adb.tool/com.didjdk.adbhelper.ConnectActivity 2>&1 | tee emulator-diagnostics/activity-start.txt || exit 1
+          adb -s emulator-5554 shell am start -W -n adb.tool/com.didjdk.adbhelper.ConnectActivity 2>&1 | tee emulator-diagnostics/activity-start.txt
+          if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+            echo "::error::Launcher activity failed to start."
+            exit 1
+          fi
           sleep 20
           collect_diagnostics
           if ! grep -q '[0-9]' emulator-diagnostics/process-pid.txt; then
             echo "FAIL: adb.tool process did not remain alive for 20 seconds." | tee emulator-diagnostics/result.txt
             exit 1
           fi
-          result=0
           echo "PASS: adb.tool stayed alive for 20 seconds after launcher start." | tee emulator-diagnostics/result.txt
-          exit "$result"
 
-      - name: Upload emulator diagnostics
+      - name: Upload ARM64 emulator diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: adbtool-emulator-diagnostics-${{ github.run_id }}
+          name: adbtool-arm64-emulator-diagnostics-${{ github.run_id }}
           path: emulator-diagnostics/
           if-no-files-found: warn
           retention-days: 30
