@@ -1,0 +1,84 @@
+name: Android Emulator Smoke Test
+
+on:
+  workflow_run:
+    workflows: ["Round s - Java Compile Repair"]
+    types: [completed]
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  emulator-smoke:
+    name: Install and launch APK on ARM64 emulator
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Download APK from successful build
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v4
+        with:
+          name: adb-helper-fix11-debug-apk
+          path: artifacts/apk
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Checkout repository for manual runs
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@v4
+
+      - name: Locate APK
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="$(find artifacts/apk app/build/outputs/apk/debug -type f -name '*.apk' 2>/dev/null | head -n 1 || true)"
+          if [ -z "$APK" ]; then
+            echo "::error::No debug APK artifact was found."
+            exit 1
+          fi
+          echo "path=$APK" >> "$GITHUB_OUTPUT"
+          echo "Testing APK: $APK"
+
+      - name: Boot ARM64 Android emulator and smoke test
+        id: emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: arm64-v8a
+          profile: pixel_2
+          target: default
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          script: |
+            set -euo pipefail
+            mkdir -p emulator-diagnostics
+            adb wait-for-device
+            adb shell getprop ro.product.cpu.abi | tee emulator-diagnostics/abi.txt
+            adb install -r "${{ steps.apk.outputs.path }}"
+            adb shell am force-stop adb.tool
+            adb shell am start -W -n adb.tool/com.didjdk.adbhelper.ConnectActivity 2>&1 | tee emulator-diagnostics/activity-start.txt
+            sleep 20
+            adb shell pidof adb.tool > emulator-diagnostics/process-pid.txt || true
+            adb logcat -d -v threadtime > emulator-diagnostics/logcat.txt
+            adb shell dumpsys activity activities > emulator-diagnostics/activities.txt
+            if ! grep -q '[0-9]' emulator-diagnostics/process-pid.txt; then
+              echo "Launcher process is not alive after 20 seconds." | tee emulator-diagnostics/result.txt
+              grep -n -E 'FATAL EXCEPTION|AndroidRuntime|UnsatisfiedLinkError|NoSuchMethodError|NoSuchFieldError|ClassNotFoundException' emulator-diagnostics/logcat.txt > emulator-diagnostics/crash-summary.txt || true
+              exit 1
+            fi
+            echo "PASS: adb.tool stayed alive for 20 seconds after launcher start." | tee emulator-diagnostics/result.txt
+
+      - name: Upload emulator diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: adbtool-emulator-diagnostics-${{ github.run_id }}
+          path: emulator-diagnostics/
+          if-no-files-found: warn
+          retention-days: 30
