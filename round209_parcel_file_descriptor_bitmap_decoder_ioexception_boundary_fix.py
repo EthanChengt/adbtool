@@ -37,4 +37,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# Re-run canonical patched build after repository maintenance (2026-11-30)
+# Re-run canonical patched build after restoring Round25 dependency (2026-11-30)
