@@ -16,6 +16,8 @@ jobs:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: macos-15
     timeout-minutes: 45
+    env:
+      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Verify ARM64 host
         shell: bash
@@ -77,13 +79,14 @@ jobs:
           "$SDKMANAGER" --install "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;google_apis;arm64-v8a"
           test -x "$(dirname "$SDKMANAGER")/avdmanager"
 
-      - name: Create and boot ARM64 Android 11 emulator
+      - name: Create and boot ARM64 Android 11 emulator with TCG
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p emulator-diagnostics "$HOME/.android/avd"
           export ANDROID_AVD_HOME="$HOME/.android/avd"
           export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_I_WANT_MY_TCG=yes
           echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_USER_HOME=$ANDROID_USER_HOME" >> "$GITHUB_ENV"
           command -v avdmanager
@@ -104,7 +107,7 @@ jobs:
           fi
 
           adb start-server
-          emulator -avd adbtool-arm64 -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu software -memory 3072 -cores 2 > emulator-diagnostics/emulator.log 2>&1 &
+          emulator -avd adbtool-arm64 -port 5554 -accel off -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 3072 -cores 2 > emulator-diagnostics/emulator.log 2>&1 &
           EMULATOR_PID=$!
           echo "$EMULATOR_PID" > emulator-diagnostics/emulator.pid
 
@@ -113,7 +116,7 @@ jobs:
           booted=""
           while [ "$SECONDS" -lt "$deadline" ]; do
             if ! kill -0 "$EMULATOR_PID" 2>/dev/null; then
-              echo "::error::ARM64 emulator exited before boot completed."
+              echo "::error::ARM64 TCG emulator exited before boot completed."
               cat emulator-diagnostics/emulator.log || true
               exit 1
             fi
@@ -125,7 +128,7 @@ jobs:
             sleep 5
           done
           if [ "$booted" != "1" ]; then
-            echo "::error::ARM64 Android emulator did not finish booting."
+            echo "::error::ARM64 TCG Android emulator did not finish booting."
             tail -n 250 emulator-diagnostics/emulator.log || true
             adb devices -l || true
             exit 1
@@ -138,7 +141,7 @@ jobs:
           adb -s emulator-5554 shell settings put global window_animation_scale 0 || true
           adb -s emulator-5554 shell settings put global transition_animation_scale 0 || true
           adb -s emulator-5554 shell settings put global animator_duration_scale 0 || true
-          echo "ARM64 emulator boot completed."
+          echo "ARM64 TCG emulator boot completed."
 
       - name: Install, launch, and collect app diagnostics
         shell: bash
