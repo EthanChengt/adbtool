@@ -135,6 +135,7 @@ on:
       - "app/src/main/java/p006b/p068t/p069b/C0539b.java"
       - "app/src/main/java/c/c/a/v3/k0/C1051q.java"
       - ".github/workflows/rounds.yml"
+      - ".github/workflows/emulator-smoke.yml"
 
 permissions:
   contents: read
