@@ -1,0 +1,200 @@
+[11:22:28.780 Uid(value=11586):21379:21379 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[11:22:28.821 Uid(value=11586):21379:21379 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[11:22:28.855 Uid(value=11586):21379:21379 E/USNET]
+USNET: appName: adb.tool
+
+[11:22:28.857 Uid(value=11586):21379:21379 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[11:22:28.865 Uid(value=11586):21379:21379 D/ActivityThread]
+setConscryptValidator
+
+[11:22:28.866 Uid(value=11586):21379:21379 D/ActivityThread]
+setConscryptValidator - put
+
+[11:22:28.909 Uid(value=11586):21379:21379 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[11:22:28.909 Uid(value=11586):21379:21379 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[11:22:28.925 Uid(value=11586):21379:21379 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[11:22:28.969 Uid(value=11586):21379:21379 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[11:22:28.970 Uid(value=11586):21379:21379 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[11:22:28.970 Uid(value=11586):21379:21379 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[11:22:28.972 Uid(value=11586):21379:21379 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[11:22:28.972 Uid(value=11586):21379:21379 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[11:22:28.982 Uid(value=11586):21379:21379 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[11:22:28.987 Uid(value=11586):21379:21379 D/ActivityThread]
+handleBindApplication() --
+
+[11:22:28.995 Uid(value=11586):21379:21408 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[11:22:28.996 Uid(value=11586):21379:21408 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[11:22:28.996 Uid(value=11586):21379:21408 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[11:22:28.996 Uid(value=11586):21379:21408 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[11:22:29.000 Uid(value=11586):21379:21408 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[11:22:29.005 Uid(value=11586):21379:21408 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[11:22:29.039 Uid(value=11586):21379:21379 D/AndroidRuntime]
+Shutting down VM
+
+[11:22:29.040 Uid(value=11586):21379:21379 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 21379
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[11:22:32.046 Uid(value=11586):21379:21379 I/Process]
+Sending signal. PID: 21379 SIG: 9
+
+[11:22:32.125 Uid(value=11586):21418:21418 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[11:22:32.134 Uid(value=11586):21418:21418 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[11:22:32.156 Uid(value=11586):21418:21418 E/USNET]
+USNET: appName: adb.tool
+
+[11:22:32.158 Uid(value=11586):21418:21418 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[11:22:32.160 Uid(value=11586):21418:21418 D/ActivityThread]
+setConscryptValidator
+
+[11:22:32.160 Uid(value=11586):21418:21418 D/ActivityThread]
+setConscryptValidator - put
+
+[11:22:32.180 Uid(value=11586):21418:21418 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[11:22:32.181 Uid(value=11586):21418:21418 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[11:22:32.195 Uid(value=11586):21418:21418 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[11:22:32.238 Uid(value=11586):21418:21418 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[11:22:32.238 Uid(value=11586):21418:21418 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[11:22:32.238 Uid(value=11586):21418:21418 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[11:22:32.240 Uid(value=11586):21418:21418 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[11:22:32.240 Uid(value=11586):21418:21418 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[11:22:32.251 Uid(value=11586):21418:21418 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[11:22:32.256 Uid(value=11586):21418:21418 D/ActivityThread]
+handleBindApplication() --
+
+[11:22:32.264 Uid(value=11586):21418:21440 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[11:22:32.264 Uid(value=11586):21418:21440 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[11:22:32.264 Uid(value=11586):21418:21440 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[11:22:32.264 Uid(value=11586):21418:21440 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[11:22:32.268 Uid(value=11586):21418:21440 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[11:22:32.275 Uid(value=11586):21418:21440 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[11:22:32.304 Uid(value=11586):21418:21418 D/AndroidRuntime]
+Shutting down VM
+
+[11:22:32.305 Uid(value=11586):21418:21418 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 21418
+java.lang.NoSuchFieldError: no "Z" field "b" in class "Lb/b/i/c1;" or its superclasses
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+
+[11:22:35.310 Uid(value=11586):21418:21418 I/Process]
+Sending signal. PID: 21418 SIG: 9
+
