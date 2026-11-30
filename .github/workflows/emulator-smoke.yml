@@ -12,10 +12,14 @@ permissions:
 
 jobs:
   emulator-smoke:
-    name: Install and launch APK on ARM64 emulator
+    name: Install and launch APK on x86_64 emulator
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    env:
+      # GitHub-hosted Linux VMs may not expose KVM. Android Emulator otherwise
+      # exits immediately when -accel off is selected; allow its TCG fallback.
+      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Download APK from successful build
         uses: actions/download-artifact@v4
@@ -39,7 +43,10 @@ jobs:
           echo "path=$APK" >> "$GITHUB_OUTPUT"
           echo "Testing APK: $APK"
 
-      - name: Boot ARM64 Android emulator and smoke test
+      - name: Prepare diagnostics
+        run: mkdir -p emulator-diagnostics
+
+      - name: Boot x86_64 Android emulator and smoke test
         id: emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -47,6 +54,7 @@ jobs:
           arch: x86_64
           profile: pixel_2
           target: google_apis
+          emulator-boot-timeout: 1200
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
           script: |
