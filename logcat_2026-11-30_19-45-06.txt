@@ -1,0 +1,248 @@
+[2026-11-30 19:44:45.673 Uid(value=11586):31698:31698 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 19:44:45.685 Uid(value=11586):31698:31698 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 19:44:45.721 Uid(value=11586):31698:31698 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 19:44:45.723 Uid(value=11586):31698:31698 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 19:44:45.727 Uid(value=11586):31698:31698 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 19:44:45.727 Uid(value=11586):31698:31698 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 19:44:45.753 Uid(value=11586):31698:31698 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 19:44:45.754 Uid(value=11586):31698:31698 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 19:44:45.771 Uid(value=11586):31698:31698 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 19:44:45.817 Uid(value=11586):31698:31698 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 19:44:45.817 Uid(value=11586):31698:31698 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 19:44:45.818 Uid(value=11586):31698:31698 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 19:44:45.820 Uid(value=11586):31698:31698 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 19:44:45.820 Uid(value=11586):31698:31698 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 19:44:45.831 Uid(value=11586):31698:31698 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 19:44:45.837 Uid(value=11586):31698:31698 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 19:44:45.846 Uid(value=11586):31698:31729 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 19:44:45.847 Uid(value=11586):31698:31729 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 19:44:45.847 Uid(value=11586):31698:31729 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 19:44:45.847 Uid(value=11586):31698:31729 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 19:44:45.851 Uid(value=11586):31698:31729 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 19:44:45.857 Uid(value=11586):31698:31729 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 19:44:45.904 Uid(value=11586):31698:31698 I/DecorView]
+[INFO] isPopOver=false, config=true
+
+[2026-11-30 19:44:45.904 Uid(value=11586):31698:31698 I/DecorView]
+updateCaptionType >> DecorView@1611fc5[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+
+[2026-11-30 19:44:45.904 Uid(value=11586):31698:31698 D/DecorView]
+setCaptionType = 0, this = DecorView@1611fc5[]
+
+[2026-11-30 19:44:45.911 Uid(value=11586):31698:31698 I/DecorView]
+getCurrentDensityDpi: from real metrics. densityDpi=420 msg=resources_loaded
+
+[2026-11-30 19:44:45.911 Uid(value=11586):31698:31698 I/DecorView]
+setWindowBackground: isPopOver=false color=ff121212 d=android.graphics.drawable.ColorDrawable@678a04b
+
+[2026-11-30 19:44:45.933 Uid(value=11586):31698:31698 W/adb.tool]
+Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+
+[2026-11-30 19:44:45.983 Uid(value=11586):31698:31698 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 19:44:45.984 Uid(value=11586):31698:31698 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 31698
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.IllegalStateException: This Activity already has an action bar supplied by the window decor. Do not request Window.FEATURE_SUPPORT_ACTION_BAR and set windowActionBar to false in your theme to use a Toolbar instead.
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.IllegalStateException: This Activity already has an action bar supplied by the window decor. Do not request Window.FEATURE_SUPPORT_ACTION_BAR and set windowActionBar to false in your theme to use a Toolbar instead.
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo819x(LayoutInflaterFactory2C0197m.java:2384)
+	at p006b.p008b.p009c.ActivityC0194j.m797w(ActivityC0194j.java:317)
+	at b.b.c.j.w(j.java:16)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 19:44:48.992 Uid(value=11586):31698:31698 I/Process]
+Sending signal. PID: 31698 SIG: 9
+
+[2026-11-30 19:44:49.058 Uid(value=11586):31745:31745 I/libc]
+SetHeapTaggingLevel: tag level set to 0
+
+[2026-11-30 19:44:49.069 Uid(value=11586):31745:31745 I/adb.tool]
+Late-enabling -Xcheck:jni
+
+[2026-11-30 19:44:49.090 Uid(value=11586):31745:31745 E/USNET]
+USNET: appName: adb.tool
+
+[2026-11-30 19:44:49.092 Uid(value=11586):31745:31745 D/ProcessState]
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+
+[2026-11-30 19:44:49.095 Uid(value=11586):31745:31745 D/ActivityThread]
+setConscryptValidator
+
+[2026-11-30 19:44:49.095 Uid(value=11586):31745:31745 D/ActivityThread]
+setConscryptValidator - put
+
+[2026-11-30 19:44:49.119 Uid(value=11586):31745:31745 D/ActivityThread]
+handleBindApplication()++ app=adb.tool
+
+[2026-11-30 19:44:49.120 Uid(value=11586):31745:31745 D/CompatibilityChangeReporter]
+Compat change id reported: 171979766; UID 11586; state: DISABLED
+
+[2026-11-30 19:44:49.134 Uid(value=11586):31745:31745 D/ApplicationLoaders]
+Returning zygote-cached class loader: /system/framework/android.test.base.jar
+
+[2026-11-30 19:44:49.185 Uid(value=11586):31745:31745 V/GraphicsEnvironment]
+ANGLE Developer option for 'adb.tool' set to: 'default'
+
+[2026-11-30 19:44:49.185 Uid(value=11586):31745:31745 V/GraphicsEnvironment]
+ANGLE GameManagerService for adb.tool: false
+
+[2026-11-30 19:44:49.186 Uid(value=11586):31745:31745 V/GraphicsEnvironment]
+App is not on the allowlist for updatable production driver.
+
+[2026-11-30 19:44:49.188 Uid(value=11586):31745:31745 D/LoadedApk]
+LoadedApk::makeApplication() appContext.mOpPackageName=adb.tool appContext.mBasePackageName=adb.tool
+
+[2026-11-30 19:44:49.188 Uid(value=11586):31745:31745 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 19:44:49.201 Uid(value=11586):31745:31745 D/NetworkSecurityConfig]
+No Network Security Config specified, using platform default
+
+[2026-11-30 19:44:49.208 Uid(value=11586):31745:31745 D/ActivityThread]
+handleBindApplication() --
+
+[2026-11-30 19:44:49.218 Uid(value=11586):31745:31766 D/OpenGLRenderer]
+RenderThread::requireGlContext()
+
+[2026-11-30 19:44:49.219 Uid(value=11586):31745:31766 I/AdrenoGLES-0]
+QUALCOMM build                   : 390f4e9c29, Ie058859f22
+Build Date                       : 07/15/22
+OpenGL ES Shader Compiler Version: EV031.32.02.02
+Local Branch                     : 
+Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.UM.9.1.R1.11.00.00.604.073
+Remote Branch                    : NONE
+Reconstruct Branch               : NOTHING
+
+[2026-11-30 19:44:49.219 Uid(value=11586):31745:31766 I/AdrenoGLES-0]
+Build Config                     : S P 10.0.7 AArch64
+
+[2026-11-30 19:44:49.219 Uid(value=11586):31745:31766 I/AdrenoGLES-0]
+Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+
+[2026-11-30 19:44:49.222 Uid(value=11586):31745:31766 I/AdrenoGLES-0]
+PFP: 0x016ee190, ME: 0x00000000
+
+[2026-11-30 19:44:49.228 Uid(value=11586):31745:31766 D/OpenGLRenderer]
+RenderThread::setGrContext()
+
+[2026-11-30 19:44:49.267 Uid(value=11586):31745:31745 I/DecorView]
+[INFO] isPopOver=false, config=true
+
+[2026-11-30 19:44:49.267 Uid(value=11586):31745:31745 I/DecorView]
+updateCaptionType >> DecorView@1611fc5[], isFloating=false, isApplication=true, hasWindowControllerCallback=true, hasWindowDecorCaption=false
+
+[2026-11-30 19:44:49.267 Uid(value=11586):31745:31745 D/DecorView]
+setCaptionType = 0, this = DecorView@1611fc5[]
+
+[2026-11-30 19:44:49.274 Uid(value=11586):31745:31745 I/DecorView]
+getCurrentDensityDpi: from real metrics. densityDpi=420 msg=resources_loaded
+
+[2026-11-30 19:44:49.274 Uid(value=11586):31745:31745 I/DecorView]
+setWindowBackground: isPopOver=false color=ff121212 d=android.graphics.drawable.ColorDrawable@678a04b
+
+[2026-11-30 19:44:49.297 Uid(value=11586):31745:31745 W/adb.tool]
+Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+
+[2026-11-30 19:44:49.354 Uid(value=11586):31745:31745 D/AndroidRuntime]
+Shutting down VM
+
+[2026-11-30 19:44:49.355 Uid(value=11586):31745:31745 E/AndroidRuntime]
+FATAL EXCEPTION: main
+Process: adb.tool, PID: 31745
+java.lang.RuntimeException: Unable to start activity ComponentInfo{adb.tool/com.didjdk.adbhelper.ConnectActivity}: java.lang.IllegalStateException: This Activity already has an action bar supplied by the window decor. Do not request Window.FEATURE_SUPPORT_ACTION_BAR and set windowActionBar to false in your theme to use a Toolbar instead.
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4237)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4403)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:104)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2498)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:226)
+	at android.os.Looper.loop(Looper.java:313)
+	at android.app.ActivityThread.main(ActivityThread.java:8855)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+Caused by: java.lang.IllegalStateException: This Activity already has an action bar supplied by the window decor. Do not request Window.FEATURE_SUPPORT_ACTION_BAR and set windowActionBar to false in your theme to use a Toolbar instead.
+	at p006b.p008b.p009c.LayoutInflaterFactory2C0197m.mo819x(LayoutInflaterFactory2C0197m.java:2384)
+	at p006b.p008b.p009c.ActivityC0194j.m797w(ActivityC0194j.java:317)
+	at b.b.c.j.w(j.java:16)
+	at com.didjdk.adbhelper.ConnectActivity.onCreate(Native Method)
+	at android.app.Activity.performCreate(Activity.java:8326)
+	at android.app.Activity.performCreate(Activity.java:8306)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1347)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4212)
+	... 12 more
+
+[2026-11-30 19:44:52.363 Uid(value=11586):31745:31745 I/Process]
+Sending signal. PID: 31745 SIG: 9
+
