@@ -61,14 +61,24 @@ jobs:
           echo "sdk_root=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
           echo "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
+          # avdmanager is shipped in the command-line tools package, not
+          # platform-tools. Add its bin directory for the following step.
+          SDK_TOOLS_BIN="$(dirname "$SDKMANAGER")"
+          echo "$SDK_TOOLS_BIN" >> "$GITHUB_PATH"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" --install "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;google_apis;x86_64"
+          if [ ! -x "$SDK_TOOLS_BIN/avdmanager" ]; then
+            echo "::error::avdmanager is missing from $SDK_TOOLS_BIN after SDK setup."
+            find "$SDK_ROOT/cmdline-tools" -maxdepth 4 -type f -name avdmanager -print || true
+            exit 1
+          fi
 
       - name: Create x86_64 Android 11 emulator
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p emulator-diagnostics
+          command -v avdmanager
           echo no | avdmanager create avd --force -n adbtool-test --package "system-images;android-30;google_apis;x86_64" --device "pixel_2"
           printf '\nhw.cpu.ncore=2\nhw.ramSize=2048\nhw.gpu.enabled=yes\n' >> "$HOME/.android/avd/adbtool-test.avd/config.ini"
           adb start-server
